@@ -48,6 +48,7 @@ import { ShiftHistoryView } from './components/ShiftHistoryView';
 import { MyScheduleView } from './components/MyScheduleView';
 import { PlatformLinksBar } from './components/PlatformLinksBar';
 import { LanguageSelector } from './components/LanguageSelector';
+import { WelcomeSplash } from './components/WelcomeSplash';
 import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { formatIsoDateLocal } from './utils/calendarExport';
 import { getTimestampMillis } from './utils/timestamps';
@@ -83,6 +84,8 @@ function WorkspaceApp() {
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
   const [loadingProfile, setLoadingProfile] = useState(false);
+  const [introExiting, setIntroExiting] = useState(false);
+  const [introFinished, setIntroFinished] = useState(false);
 
   const [activeTab, setActiveTab] = useState<NavTab>('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -428,59 +431,79 @@ function WorkspaceApp() {
     ).length;
   }, [shifts, profile]);
 
-  if (!authReady || loadingProfile) {
-    return (
-      <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
-        <div className="bg-white border border-slate-200 rounded-xl px-6 py-4 text-sm text-slate-600">
-          {t('web_loading_workspace')}
+  const isAppReady = authReady && !loadingProfile;
+
+  const splashOverlay = !introFinished ? (
+    <WelcomeSplash
+      appReady={isAppReady}
+      onExitStart={() => setIntroExiting(true)}
+      onAnimationEnd={() => setIntroFinished(true)}
+    />
+  ) : null;
+
+  const renderMainContent = () => {
+    if (!introFinished && !introExiting) {
+      return null;
+    }
+
+    if (!isAppReady) {
+      return (
+        <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
+          <div className="bg-white border border-slate-200 rounded-xl px-6 py-4 text-sm text-slate-600">
+            {t('web_loading_workspace')}
+          </div>
         </div>
-      </div>
-    );
-  }
+      );
+    }
 
-  if (!firebaseUser || !firebaseUser.emailVerified || !profile) {
+    if (!firebaseUser || !firebaseUser.emailVerified || !profile) {
+      return (
+        <div style={{ animation: 'cadence-page-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards' }}>
+          <AuthGate
+            currentUser={firebaseUser}
+            onVerificationConfirmed={handleVerificationConfirmed}
+          />
+        </div>
+      );
+    }
+
+    const navItems: { key: NavTab; label: string; icon: React.ReactNode; badge?: number }[] = [
+      { key: 'overview', label: tabLabels.overview, icon: <LayoutDashboard className="w-4 h-4" /> },
+      {
+        key: 'my_schedule',
+        label: tabLabels.my_schedule,
+        icon: <CalendarCheck2 className="w-4 h-4" />,
+        badge: myUpcomingAssignedCount > 0 ? myUpcomingAssignedCount : undefined,
+      },
+      { key: 'schedule', label: tabLabels.schedule, icon: <CalendarClock className="w-4 h-4" /> },
+      { key: 'reports', label: tabLabels.reports, icon: <ClipboardList className="w-4 h-4" /> },
+      {
+        key: 'approvals',
+        label: tabLabels.approvals,
+        icon: <CheckCheck className="w-4 h-4" />,
+        badge: pendingApprovalsCount > 0 ? pendingApprovalsCount : undefined,
+      },
+      {
+        key: 'timeoff',
+        label: tabLabels.timeoff,
+        icon: <CalendarOff className="w-4 h-4" />,
+        badge: pendingTimeOffCount > 0 ? pendingTimeOffCount : undefined,
+      },
+      { key: 'history', label: tabLabels.history, icon: <History className="w-4 h-4" /> },
+      {
+        key: 'notifications',
+        label: tabLabels.notifications,
+        icon: <Bell className="w-4 h-4" />,
+        badge: unreadNotifCount > 0 ? unreadNotifCount : undefined,
+      },
+      { key: 'team', label: tabLabels.team, icon: <Users className="w-4 h-4" /> },
+    ];
+
     return (
-      <AuthGate
-        currentUser={firebaseUser}
-        onVerificationConfirmed={handleVerificationConfirmed}
-      />
-    );
-  }
-
-  const navItems: { key: NavTab; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { key: 'overview', label: tabLabels.overview, icon: <LayoutDashboard className="w-4 h-4" /> },
-    {
-      key: 'my_schedule',
-      label: tabLabels.my_schedule,
-      icon: <CalendarCheck2 className="w-4 h-4" />,
-      badge: myUpcomingAssignedCount > 0 ? myUpcomingAssignedCount : undefined,
-    },
-    { key: 'schedule', label: tabLabels.schedule, icon: <CalendarClock className="w-4 h-4" /> },
-    { key: 'reports', label: tabLabels.reports, icon: <ClipboardList className="w-4 h-4" /> },
-    {
-      key: 'approvals',
-      label: tabLabels.approvals,
-      icon: <CheckCheck className="w-4 h-4" />,
-      badge: pendingApprovalsCount > 0 ? pendingApprovalsCount : undefined,
-    },
-    {
-      key: 'timeoff',
-      label: tabLabels.timeoff,
-      icon: <CalendarOff className="w-4 h-4" />,
-      badge: pendingTimeOffCount > 0 ? pendingTimeOffCount : undefined,
-    },
-    { key: 'history', label: tabLabels.history, icon: <History className="w-4 h-4" /> },
-    {
-      key: 'notifications',
-      label: tabLabels.notifications,
-      icon: <Bell className="w-4 h-4" />,
-      badge: unreadNotifCount > 0 ? unreadNotifCount : undefined,
-    },
-    { key: 'team', label: tabLabels.team, icon: <Users className="w-4 h-4" /> },
-  ];
-
-  return (
-    <div className="min-h-screen bg-slate-50 flex flex-col lg:flex-row">
+      <div
+        className="min-h-screen bg-slate-50 flex flex-col lg:flex-row"
+        style={{ animation: 'cadence-page-enter 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards' }}
+      >
       {/* Sidebar Navigation (256px on desktop) */}
       <aside
         className={`fixed inset-y-0 left-0 z-40 w-64 bg-white border-r border-slate-200 flex flex-col justify-between transition-transform duration-150 lg:static lg:translate-x-0 ${
@@ -842,6 +865,14 @@ function WorkspaceApp() {
         </div>
       )}
     </div>
+    );
+  };
+
+  return (
+    <>
+      {renderMainContent()}
+      {splashOverlay}
+    </>
   );
 }
 

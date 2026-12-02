@@ -37,6 +37,9 @@ export const EN_WEB_EXTRA = {
     'Removed shift "{title}" ({date}) and synced open timeline.',
   web_notif_test_title: 'Shift Status Alert Test',
   web_notif_test_body: 'Live push notifications are active for {name}.',
+  web_welcome_greeting: 'Welcome to Cadence',
+  web_welcome_preparing: 'Preparing schedule & team fairness workspace',
+  web_welcome_ready: 'Ready',
 } as const;
 
 export type WebExtraKey = keyof typeof EN_WEB_EXTRA;
@@ -77,6 +80,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_banner_removed_shift_synced: '已移除班次「{title}」（{date}）並同步開放時間軸。',
     web_notif_test_title: '班表狀態推播測試',
     web_notif_test_body: '{name} 的即時推播通知已啟用。',
+    web_welcome_greeting: '歡迎使用 Cadence',
+    web_welcome_preparing: '正在準備班表與公平排班工作區',
+    web_welcome_ready: '準備就緒',
   },
 
   'zh-Hans': {
@@ -112,6 +118,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_banner_removed_shift_synced: '已移除班次“{title}”（{date}）并同步开放时间线。',
     web_notif_test_title: '班次状态推送测试',
     web_notif_test_body: '{name} 的实时推送通知已开启。',
+    web_welcome_greeting: '欢迎使用 Cadence',
+    web_welcome_preparing: '正在准备排班与公平工时工作区',
+    web_welcome_ready: '准备就绪',
   },
 
   ja: {
@@ -148,6 +157,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'シフト「{title}」（{date}）を削除し、空きタイムラインを同期しました。',
     web_notif_test_title: 'シフト通知テスト',
     web_notif_test_body: '{name} さんのリアルタイム通知は有効です。',
+    web_welcome_greeting: 'Cadence へようこそ',
+    web_welcome_preparing: 'シフト・公平性ワークスペースを準備中',
+    web_welcome_ready: '準備完了',
   },
 
   ko: {
@@ -185,6 +197,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       '"{title}" ({date}) 근무를 삭제하고 공석 타임라인을 동기화했습니다.',
     web_notif_test_title: '근무 상태 알림 테스트',
     web_notif_test_body: '{name}님의 실시간 푸시 알림이 활성화되어 있습니다.',
+    web_welcome_greeting: 'Cadence에 오신 것을 환영합니다',
+    web_welcome_preparing: '일정 및 공정 근무 워크스페이스 준비 중',
+    web_welcome_ready: '준비 완료',
   },
 
   es: {
@@ -224,6 +239,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'Turno "{title}" ({date}) eliminado y línea temporal sincronizada.',
     web_notif_test_title: 'Prueba de Alerta de Turno',
     web_notif_test_body: 'Las notificaciones en vivo están activas para {name}.',
+    web_welcome_greeting: 'Bienvenido a Cadence',
+    web_welcome_preparing: 'Preparando horario y espacio de equidad',
+    web_welcome_ready: 'Listo',
   },
 
   de: {
@@ -263,6 +281,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'Schicht „{title}“ ({date}) entfernt und Zeitachse synchronisiert.',
     web_notif_test_title: 'Schichtstatus-Testmeldung',
     web_notif_test_body: 'Live-Push-Benachrichtigungen sind für {name} aktiv.',
+    web_welcome_greeting: 'Willkommen bei Cadence',
+    web_welcome_preparing: 'Schichtplan & Fairness-Arbeitsbereich wird vorbereitet',
+    web_welcome_ready: 'Bereit',
   },
 
   fr: {
@@ -302,6 +323,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'Garde « {title} » ({date}) supprimée et créneaux ouverts synchronisés.',
     web_notif_test_title: 'Test d’alerte de garde',
     web_notif_test_body: 'Les notifications push en direct sont actives pour {name}.',
+    web_welcome_greeting: 'Bienvenue sur Cadence',
+    web_welcome_preparing: 'Préparation du planning et de l’espace d’équité',
+    web_welcome_ready: 'Prêt',
   },
 
   pt: {
@@ -341,6 +365,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'Turno "{title}" ({date}) removido e linha do tempo sincronizada.',
     web_notif_test_title: 'Teste de Alerta de Turno',
     web_notif_test_body: 'Notificações push em tempo real estão ativas para {name}.',
+    web_welcome_greeting: 'Bem-vindo ao Cadence',
+    web_welcome_preparing: 'Preparando escala e espaço de equidade',
+    web_welcome_ready: 'Pronto',
   },
 
   it: {
@@ -380,6 +407,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'Turno "{title}" ({date}) rimosso e timeline sincronizzata.',
     web_notif_test_title: 'Test Avviso Stato Turno',
     web_notif_test_body: 'Le notifiche push in tempo reale sono attive per {name}.',
+    web_welcome_greeting: 'Benvenuto in Cadence',
+    web_welcome_preparing: 'Preparazione turni ed equità operativa',
+    web_welcome_ready: 'Pronto',
   },
 
   vi: {
@@ -416,6 +446,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_banner_removed_shift_synced: 'Đã xóa ca "{title}" ({date}) và đồng bộ lại lịch trống.',
     web_notif_test_title: 'Thử Nghiệm Thông Báo Ca',
     web_notif_test_body: 'Thông báo đẩy trực tiếp đang bật cho {name}.',
+    web_welcome_greeting: 'Chào mừng đến với Cadence',
+    web_welcome_preparing: 'Đang chuẩn bị lịch ca và không gian công bằng',
+    web_welcome_ready: 'Sẵn sàng',
   },
 
   th: {
@@ -452,6 +485,9 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_banner_removed_shift_synced: 'ลบกะ "{title}" ({date}) และซิงค์ไทม์ไลน์ว่างแล้ว',
     web_notif_test_title: 'ทดสอบการแจ้งเตือนสถานะกะ',
     web_notif_test_body: 'การแจ้งเตือนแบบเรียลไทม์ทำงานอยู่สำหรับ {name}',
+    web_welcome_greeting: 'ยินดีต้อนรับสู่ Cadence',
+    web_welcome_preparing: 'กำลังเตรียมตารางกะและพื้นที่ทำงาน',
+    web_welcome_ready: 'พร้อมใช้งาน',
   },
 
   id: {
@@ -491,5 +527,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
       'Menghapus shift "{title}" ({date}) dan menyinkronkan lini masa terbuka.',
     web_notif_test_title: 'Uji Peringatan Status Shift',
     web_notif_test_body: 'Notifikasi push langsung aktif untuk {name}.',
+    web_welcome_greeting: 'Selamat datang di Cadence',
+    web_welcome_preparing: 'Menyiapkan jadwal & ruang kerja adil',
+    web_welcome_ready: 'Siap',
   },
 };

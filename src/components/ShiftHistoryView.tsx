@@ -16,6 +16,7 @@ import {
   formatTimestampHuman,
   getTimestampMillis,
 } from '../utils/timestamps';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ShiftHistoryViewProps {
   profile: UserProfile;
@@ -45,13 +46,6 @@ interface UnifiedHistoryItem {
   decidedMillis: number;
 }
 
-const CHANGE_TYPE_LABELS: Record<ScheduleChangeRequest['type'], string> = {
-  time_change: 'Time Adjustment',
-  swap: 'Shift Swap',
-  drop: 'Shift Drop',
-  claim: 'Shift Claim',
-};
-
 function escapeCsvCell(value: string): string {
   const escaped = value.replace(/"/g, '""');
   return `"${escaped}"`;
@@ -63,10 +57,21 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
   timeOffRequests,
   onNotifyBanner,
 }) => {
+  const { t, bcp47 } = useLanguage();
   const isManager = profile.role === 'manager';
   const [decisionFilter, setDecisionFilter] = useState<DecisionFilter>('all');
   const [sourceFilter, setSourceFilter] = useState<SourceFilter>('all');
   const [search, setSearch] = useState('');
+
+  const changeTypeLabels: Record<ScheduleChangeRequest['type'], string> = useMemo(
+    () => ({
+      time_change: t('change_type_time_change'),
+      swap: t('change_type_swap'),
+      drop: t('change_type_drop'),
+      claim: t('change_type_claim'),
+    }),
+    [t]
+  );
 
   const allResolvedItems = useMemo<UnifiedHistoryItem[]>(() => {
     const items: UnifiedHistoryItem[] = [];
@@ -93,7 +98,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
         key: `chg_${chg.id}`,
         id: chg.id,
         source: 'shift_change',
-        kindLabel: CHANGE_TYPE_LABELS[chg.type] || 'Shift Change',
+        kindLabel: changeTypeLabels[chg.type] || t('status_pending_change'),
         title: chg.shiftTitle,
         department: '',
         staffName: chg.requesterName,
@@ -103,7 +108,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
             : `${currentSlot} → ${proposedSlot}${assigneeInfo}`,
         reason: chg.reason,
         decision: chg.status,
-        reviewedByName: chg.reviewedByName || 'Manager',
+        reviewedByName: chg.reviewedByName || t('role_manager'),
         reviewNote: chg.reviewNote || '',
         submittedAt: chg.createdAt,
         decidedAt,
@@ -118,21 +123,21 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
       const dateRange =
         pto.startDate === pto.endDate
           ? pto.startDate
-          : `${pto.startDate} to ${pto.endDate}`;
+          : t('web_date_range_to', { start: pto.startDate, end: pto.endDate });
 
       const decidedAt = pto.updatedAt || pto.createdAt;
       items.push({
         key: `pto_${pto.id}`,
         id: pto.id,
         source: 'time_off',
-        kindLabel: 'Time Off Request',
-        title: `Unavailable Dates (${dateRange})`,
+        kindLabel: t('web_time_off_request_kind'),
+        title: t('web_unavailable_dates', { range: dateRange }),
         department: pto.department,
         staffName: pto.staffName,
         scheduleSummary: dateRange,
         reason: pto.reason,
         decision: pto.status,
-        reviewedByName: pto.reviewedByName || 'Manager',
+        reviewedByName: pto.reviewedByName || t('role_manager'),
         reviewNote: pto.reviewNote || '',
         submittedAt: pto.createdAt,
         decidedAt,
@@ -144,7 +149,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
       (a, b) => b.decidedMillis - a.decidedMillis || b.id.localeCompare(a.id)
     );
     return items;
-  }, [scheduleChanges, timeOffRequests, isManager, profile.uid]);
+  }, [scheduleChanges, timeOffRequests, isManager, profile.uid, changeTypeLabels, t]);
 
   const counts = useMemo(() => {
     const sourceScoped =
@@ -181,34 +186,35 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
 
   const handleExportCsv = () => {
     if (filteredItems.length === 0) {
-      onNotifyBanner('No resolved shift history records match your current filter.');
+      onNotifyBanner(t('web_banner_no_history_export'));
       return;
     }
 
     const header = [
-      'Request ID',
-      'Category',
-      'Staff Member',
-      'Shift / Request',
-      'Schedule Window',
-      'Decision',
-      'Reviewed By',
-      'Decision Timestamp',
-      'Submitted Timestamp',
-      'Reason',
-      'Review Note',
+      'ID',
+      t('web_col_request_staff'),
+      t('web_col_staff_member'),
+      t('shift_title_label'),
+      t('web_col_schedule_window'),
+      t('web_col_decision'),
+      t('web_col_reviewed_note'),
+      t('web_col_decision_timestamp'),
+      t('web_col_submitted_at'),
+      t('reason_label'),
+      t('web_col_notes'),
     ];
 
+    const pendingTs = t('pending_timestamp');
     const rows = filteredItems.map((item) => [
       item.id,
       item.kindLabel,
       item.staffName,
       item.title,
       item.scheduleSummary,
-      item.decision === 'approved' ? 'Approved' : 'Rejected',
+      item.decision === 'approved' ? t('approval_approved') : t('status_rejected'),
       item.reviewedByName,
-      formatDateTimeCompact(item.decidedAt),
-      formatDateTimeCompact(item.submittedAt),
+      formatDateTimeCompact(item.decidedAt, pendingTs),
+      formatDateTimeCompact(item.submittedAt, pendingTs),
       item.reason,
       item.reviewNote,
     ]);
@@ -227,7 +233,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
     document.body.removeChild(link);
     URL.revokeObjectURL(url);
 
-    onNotifyBanner(`Exported ${filteredItems.length} shift history record(s) to CSV.`);
+    onNotifyBanner(t('web_banner_exported_csv', { count: filteredItems.length }));
   };
 
   const resetFilters = () => {
@@ -242,10 +248,10 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Shift History
+            {t('web_history_title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Past approved and rejected shift requests with decision timestamps, synced in real time with Firebase and the Android app.
+            {isManager ? t('history_subtitle_manager') : t('history_subtitle_staff')}
           </p>
         </div>
 
@@ -255,39 +261,39 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
           className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
-          Export History (.csv)
+          {t('web_export_history_csv')}
         </button>
       </div>
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5">
-          <div className="text-xs font-medium text-slate-500">Resolved Requests</div>
+          <div className="text-xs font-medium text-slate-500">{t('web_resolved_requests')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
             {counts.total}
           </div>
           <div className="text-xs text-slate-500">
-            {isManager ? 'Across all team members' : 'Involving your shifts'}
+            {isManager ? t('web_across_all_team') : t('web_involving_your_shifts')}
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5">
-          <div className="text-xs font-medium text-slate-500">Approved</div>
+          <div className="text-xs font-medium text-slate-500">{t('kpi_approved_requests')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-emerald-700">
             {counts.approved}
           </div>
           <div className="text-xs text-slate-500">
-            Applied to active schedule
+            {t('applied_to_schedule')}
           </div>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5">
-          <div className="text-xs font-medium text-slate-500">Rejected</div>
+          <div className="text-xs font-medium text-slate-500">{t('kpi_rejected_requests')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-red-700">
             {counts.denied}
           </div>
           <div className="text-xs text-slate-500">
-            Declined by manager review
+            {t('declined_by_manager')}
           </div>
         </div>
       </div>
@@ -298,9 +304,12 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
           <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
             {(
               [
-                { key: 'all', label: `All (${counts.total})` },
-                { key: 'approved', label: `Approved (${counts.approved})` },
-                { key: 'denied', label: `Rejected (${counts.denied})` },
+                { key: 'all', label: t('web_all_count', { count: counts.total }) },
+                { key: 'approved', label: t('web_approved_count', { count: counts.approved }) },
+                {
+                  key: 'denied',
+                  label: t('filter_count_format', [t('filter_rejected'), counts.denied]),
+                },
               ] as const
             ).map((tab) => (
               <button
@@ -321,9 +330,9 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
           <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
             {(
               [
-                { key: 'all', label: 'All Requests' },
-                { key: 'shift_change', label: 'Shift Changes' },
-                { key: 'time_off', label: 'Time Off' },
+                { key: 'all', label: t('web_all_requests') },
+                { key: 'shift_change', label: t('web_shift_changes') },
+                { key: 'time_off', label: t('web_time_off') },
               ] as const
             ).map((tab) => (
               <button
@@ -346,7 +355,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
           type="search"
           value={search}
           onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search shift, staff, reviewer, or note..."
+          placeholder={t('search_history_label')}
           className="w-full lg:w-72 px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
         />
       </div>
@@ -359,13 +368,13 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
             <div className="space-y-1">
               <p className="text-sm font-medium text-slate-700">
                 {allResolvedItems.length === 0
-                  ? 'No approved or rejected shift requests yet.'
-                  : 'No shift history entries match your filters.'}
+                  ? t('empty_history_none_title')
+                  : t('empty_history_filtered_title')}
               </p>
               <p className="text-xs text-slate-500">
                 {allResolvedItems.length === 0
-                  ? 'Once a manager approves or rejects a shift request on Web or Android, it will appear here with its decision timestamp.'
-                  : 'Adjust the decision tab, request type filter, or search text to view matching history.'}
+                  ? t('empty_history_none_subtitle')
+                  : t('empty_history_filtered_subtitle')}
               </p>
             </div>
             {allResolvedItems.length > 0 && (
@@ -375,7 +384,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
-                Reset Filters
+                {t('web_reset_filters')}
               </button>
             )}
           </div>
@@ -384,12 +393,12 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
             <table className="w-full text-left border-collapse">
               <thead>
                 <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
-                  <th className="py-3 px-4">Request &amp; Staff</th>
-                  <th className="py-3 px-4">Schedule Window</th>
-                  <th className="py-3 px-4">Decision</th>
-                  <th className="py-3 px-4">Reviewed By &amp; Note</th>
-                  <th className="py-3 px-4 text-right">Decision Timestamp</th>
-                  <th className="py-3 px-4 text-right">Submitted At</th>
+                  <th className="py-3 px-4">{t('web_col_request_staff')}</th>
+                  <th className="py-3 px-4">{t('web_col_schedule_window')}</th>
+                  <th className="py-3 px-4">{t('web_col_decision')}</th>
+                  <th className="py-3 px-4">{t('web_col_reviewed_note')}</th>
+                  <th className="py-3 px-4 text-right">{t('web_col_decision_timestamp')}</th>
+                  <th className="py-3 px-4 text-right">{t('web_col_submitted_at')}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-slate-100 text-sm">
@@ -416,12 +425,12 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                       {item.decision === 'approved' ? (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
-                          <span>Approved</span>
+                          <span>{t('approval_approved')}</span>
                         </span>
                       ) : (
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700">
                           <XCircle className="w-3.5 h-3.5 shrink-0" />
-                          <span>Rejected</span>
+                          <span>{t('status_rejected')}</span>
                         </span>
                       )}
                     </td>
@@ -431,22 +440,22 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                         {item.reviewedByName}
                       </div>
                       <div className="text-xs text-slate-500 mt-0.5">
-                        {item.reviewNote || 'No review note'}
+                        {item.reviewNote || t('web_no_review_note')}
                       </div>
                     </td>
 
                     <td
                       className="py-3.5 px-4 align-top text-right font-mono tabular-nums text-xs text-slate-900 whitespace-nowrap"
-                      title={formatTimestampHuman(item.decidedAt)}
+                      title={formatTimestampHuman(item.decidedAt, bcp47, t('web_awaiting_server_sync'))}
                     >
-                      {formatDateTimeCompact(item.decidedAt)}
+                      {formatDateTimeCompact(item.decidedAt, t('pending_timestamp'))}
                     </td>
 
                     <td
                       className="py-3.5 px-4 align-top text-right font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap"
-                      title={formatTimestampHuman(item.submittedAt)}
+                      title={formatTimestampHuman(item.submittedAt, bcp47, t('web_awaiting_server_sync'))}
                     >
-                      {formatDateTimeCompact(item.submittedAt)}
+                      {formatDateTimeCompact(item.submittedAt, t('pending_timestamp'))}
                     </td>
                   </tr>
                 ))}

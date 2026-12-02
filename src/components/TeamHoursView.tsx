@@ -7,6 +7,7 @@ import {
   seedSampleWorkspaceData,
   toggleManagerRole,
 } from '../services/firestoreService';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TeamHoursViewProps {
   profile: UserProfile;
@@ -21,11 +22,12 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
   shifts,
   onNotifyBanner,
 }) => {
+  const { t } = useLanguage();
   const isManager = profile.role === 'manager';
   const [busy, setBusy] = useState(false);
   const [showAddMember, setShowAddMember] = useState(false);
   const [memberName, setMemberName] = useState('');
-  const [memberDept, setMemberDept] = useState('Operations');
+  const [memberDept, setMemberDept] = useState(() => t('default_department'));
   const [memberTarget, setMemberTarget] = useState(40);
   const [memberWorked, setMemberWorked] = useState(0);
 
@@ -39,9 +41,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
     setBusy(true);
     try {
       await seedSampleWorkspaceData(profile);
-      onNotifyBanner(
-        'Loaded sample roster, overlapping shifts, and pending schedule change requests for testing.'
-      );
+      onNotifyBanner(t('vm_banner_sample_loaded'));
     } finally {
       setBusy(false);
     }
@@ -59,9 +59,10 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
         totalHoursWorked: memberWorked,
       });
       setShowAddMember(false);
+      const addedName = memberName;
       setMemberName('');
       setMemberWorked(0);
-      onNotifyBanner(`Added ${memberName} to the operational roster.`);
+      onNotifyBanner(t('vm_banner_member_added', [addedName]));
     } finally {
       setBusy(false);
     }
@@ -74,7 +75,9 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
       const nextIsManager = entry.role !== 'manager';
       await toggleManagerRole(entry, nextIsManager, profile.uid);
       onNotifyBanner(
-        `${entry.displayName} is now set to ${nextIsManager ? 'Manager' : 'Staff'}.`
+        nextIsManager
+          ? t('vm_banner_promoted_manager', [entry.displayName])
+          : t('vm_banner_set_staff', [entry.displayName])
       );
     } finally {
       setBusy(false);
@@ -86,10 +89,10 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Team &amp; Working-Time Fairness Ledger
+            {t('team_title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Staff ranked from lowest to highest working-time utilization. Lowest-ratio team members receive priority when overlapping slots are arranged.
+            {t('team_subtitle')}
           </p>
         </div>
 
@@ -102,7 +105,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
               className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
             >
               <Database className="w-3.5 h-3.5" />
-              Load Sample Overlaps &amp; Requests
+              {t('btn_load_sample_data')}
             </button>
             <button
               type="button"
@@ -110,7 +113,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
               className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
-              Add Roster Staff
+              {t('btn_add_roster_staff')}
             </button>
           </div>
         )}
@@ -122,14 +125,14 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
-                <th className="py-3 px-4">Priority</th>
-                <th className="py-3 px-4">Team Member</th>
-                <th className="py-3 px-4">Role</th>
-                <th className="py-3 px-4 text-right">Worked</th>
-                <th className="py-3 px-4 text-right">Scheduled</th>
-                <th className="py-3 px-4 text-right">Target</th>
-                <th className="py-3 px-4 w-48">Utilization</th>
-                {isManager && <th className="py-3 px-4 text-right">Access</th>}
+                <th className="py-3 px-4">{t('web_col_priority')}</th>
+                <th className="py-3 px-4">{t('web_col_team_member')}</th>
+                <th className="py-3 px-4">{t('web_col_role')}</th>
+                <th className="py-3 px-4 text-right">{t('web_col_worked')}</th>
+                <th className="py-3 px-4 text-right">{t('web_col_scheduled')}</th>
+                <th className="py-3 px-4 text-right">{t('web_col_target')}</th>
+                <th className="py-3 px-4 w-48">{t('web_col_utilization')}</th>
+                {isManager && <th className="py-3 px-4 text-right">{t('web_col_access')}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
@@ -147,9 +150,9 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                     </td>
                     <td className="py-3 px-4 text-xs font-medium">
                       {rawEntry?.role === 'manager' ? (
-                        <span className="text-blue-700">Manager</span>
+                        <span className="text-blue-700">{t('role_manager')}</span>
                       ) : (
-                        <span className="text-slate-600">Staff</span>
+                        <span className="text-slate-600">{t('role_staff')}</span>
                       )}
                     </td>
                     <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-800">
@@ -192,18 +195,20 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                             {rawEntry.role === 'manager' ? (
                               <>
                                 <UserCheck className="w-3.5 h-3.5" />
-                                Set Staff
+                                {t('btn_set_staff')}
                               </>
                             ) : (
                               <>
                                 <Shield className="w-3.5 h-3.5" />
-                                Promote Manager
+                                {t('btn_promote_manager')}
                               </>
                             )}
                           </button>
                         ) : (
                           <span className="text-xs text-slate-400">
-                            {rawEntry?.uid === profile.uid ? 'Current User' : 'Roster Entry'}
+                            {rawEntry?.uid === profile.uid
+                              ? t('web_current_user')
+                              : t('web_roster_entry')}
                           </span>
                         )}
                       </td>
@@ -221,18 +226,23 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
         <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">Add Roster Staff Member</h2>
+              <h2 className="text-base font-semibold text-slate-900">
+                {t('dialog_add_roster_member')}
+              </h2>
               <button
                 type="button"
                 onClick={() => setShowAddMember(false)}
                 className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
             <form onSubmit={handleAddMember} className="space-y-4">
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">Name</label>
+                <label className="block text-xs font-medium text-slate-700">
+                  {t('display_name_label')}
+                </label>
                 <input
                   type="text"
                   required
@@ -244,7 +254,9 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">Department</label>
+                <label className="block text-xs font-medium text-slate-700">
+                  {t('department_label')}
+                </label>
                 <input
                   type="text"
                   required
@@ -257,7 +269,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-700">
-                    Prior Hours Worked
+                    {t('web_prior_hours_worked')}
                   </label>
                   <input
                     type="number"
@@ -271,7 +283,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-700">
-                    Weekly Target (h)
+                    {t('web_weekly_target_h')}
                   </label>
                   <input
                     type="number"
@@ -289,14 +301,14 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                   onClick={() => setShowAddMember(false)}
                   className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
                   className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
                 >
-                  Add to Roster
+                  {t('btn_add_member')}
                 </button>
               </div>
             </form>

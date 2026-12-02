@@ -12,6 +12,7 @@ import {
   reviewSingleScheduleChange,
 } from '../services/firestoreService';
 import { buildStaffFairnessMetrics, computeDurationHours } from '../utils/fairness';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ManagerApprovalsViewProps {
   profile: UserProfile;
@@ -28,11 +29,19 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
   staffDirectory,
   onNotifyBanner,
 }) => {
+  const { t } = useLanguage();
   const isManager = profile.role === 'manager';
   const [filter, setFilter] = useState<'pending' | 'approved' | 'denied' | 'all'>('pending');
   const [reviewNotes, setReviewNotes] = useState<Record<string, string>>({});
   const [busyId, setBusyId] = useState<string | null>(null);
   const [batchBusy, setBatchBusy] = useState(false);
+
+  const changeTypeLabel = (type: ScheduleChangeRequest['type']) => {
+    if (type === 'swap') return t('change_type_swap');
+    if (type === 'drop') return t('change_type_drop');
+    if (type === 'claim') return t('change_type_claim');
+    return t('change_type_time_change');
+  };
 
   const pendingRequests = useMemo(
     () => scheduleChanges.filter((c) => c.status === 'pending'),
@@ -98,8 +107,8 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
       }
       onNotifyBanner(
         decision === 'approved'
-          ? `Approved ${change.requesterName}'s ${change.type.replace('_', ' ')} and pushed notification.`
-          : `Denied ${change.requesterName}'s ${change.type.replace('_', ' ')} and pushed notification.`
+          ? t('vm_banner_change_approved', [change.requesterName])
+          : t('vm_banner_change_denied', [change.requesterName])
       );
     } finally {
       setBusyId(null);
@@ -148,13 +157,20 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
           profile.uid
         );
       }
-      onNotifyBanner(
-        `Accepted all ${approvedCount} schedule change request(s) in one go and pushed status alerts to staff.`
-      );
+      onNotifyBanner(t('vm_banner_accept_all_done', [approvedCount]));
     } finally {
       setBatchBusy(false);
     }
   };
+
+  const localizedFilterName =
+    filter === 'pending'
+      ? t('approval_pending').toLowerCase()
+      : filter === 'approved'
+      ? t('approval_approved').toLowerCase()
+      : filter === 'denied'
+      ? t('approval_denied').toLowerCase()
+      : '';
 
   return (
     <div className="space-y-6">
@@ -162,10 +178,10 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Schedule Change Approvals
+            {t('approvals_title_manager')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Approve or deny individual shift swaps, time adjustments, and claims—or accept all pending changes in one go.
+            {t('approvals_subtitle_manager')}
           </p>
         </div>
 
@@ -178,8 +194,8 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
           >
             <CheckCheck className="w-4 h-4" />
             {batchBusy
-              ? 'Accepting All...'
-              : `Accept All (${pendingRequests.length})`}
+              ? t('web_accepting_all')
+              : t('accept_all_count', [pendingRequests.length])}
           </button>
         )}
       </div>
@@ -187,9 +203,7 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
       {!isManager && (
         <div className="bg-slate-100 border border-slate-200 rounded-xl p-4 flex items-start gap-3 text-xs text-slate-700">
           <ShieldAlert className="w-4 h-4 text-slate-600 shrink-0 mt-0.5" />
-          <span>
-            You are viewing your submitted schedule change requests with Staff access. Manager approval controls (Approve, Deny, Accept All) are restricted to Manager accounts.
-          </span>
+          <span>{t('web_approvals_staff_notice')}</span>
         </div>
       )}
 
@@ -197,16 +211,20 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
       <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
         {(
           [
-            { key: 'pending', label: `Pending (${pendingRequests.length})` },
+            { key: 'pending', label: t('web_pending_count', { count: pendingRequests.length }) },
             {
               key: 'approved',
-              label: `Approved (${scheduleChanges.filter((c) => c.status === 'approved').length})`,
+              label: t('web_approved_count', {
+                count: scheduleChanges.filter((c) => c.status === 'approved').length,
+              }),
             },
             {
               key: 'denied',
-              label: `Denied (${scheduleChanges.filter((c) => c.status === 'denied').length})`,
+              label: t('web_denied_count', {
+                count: scheduleChanges.filter((c) => c.status === 'denied').length,
+              }),
             },
-            { key: 'all', label: `All (${scheduleChanges.length})` },
+            { key: 'all', label: t('web_all_count', { count: scheduleChanges.length }) },
           ] as const
         ).map((tab) => (
           <button
@@ -229,10 +247,10 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
         {filteredRequests.length === 0 ? (
           <div className="p-10 text-center space-y-2">
             <p className="text-sm font-medium text-slate-700">
-              No {filter === 'all' ? '' : filter} schedule change requests.
+              {t('web_no_schedule_requests', { filter: localizedFilterName }).replace(/\s+/g, ' ').trim()}
             </p>
             <p className="text-xs text-slate-500">
-              Requests submitted from the Schedule tab will appear here for manager review.
+              {t('web_approvals_empty_hint')}
             </p>
           </div>
         ) : (
@@ -251,9 +269,9 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                       {req.shiftTitle}
                     </span>
                     <span aria-hidden="true">·</span>
-                    <span className="capitalize">{req.type.replace('_', ' ')}</span>
+                    <span>{changeTypeLabel(req.type)}</span>
                     <span aria-hidden="true">·</span>
-                    <span>Requested by {req.requesterName}</span>
+                    <span>{t('web_requested_by', { name: req.requesterName })}</span>
                     {requesterMetric && (
                       <>
                         <span aria-hidden="true">·</span>
@@ -266,13 +284,13 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div className="p-2.5 bg-slate-50 border border-slate-200 rounded-lg">
-                      <div className="text-[11px] font-medium text-slate-500">Current Slot</div>
+                      <div className="text-[11px] font-medium text-slate-500">{t('web_current_slot_label')}</div>
                       <div className="font-mono tabular-nums text-slate-800 mt-0.5">
                         {req.currentDate} · {req.currentStartTime}–{req.currentEndTime}
                       </div>
                     </div>
                     <div className="p-2.5 bg-blue-50/50 border border-blue-200 rounded-lg">
-                      <div className="text-[11px] font-medium text-blue-800">Proposed Change</div>
+                      <div className="text-[11px] font-medium text-blue-800">{t('web_proposed_change_label')}</div>
                       <div className="font-mono tabular-nums text-slate-900 mt-0.5">
                         {req.proposedDate} · {req.proposedStartTime}–{req.proposedEndTime}
                         {req.proposedAssigneeName ? (
@@ -280,7 +298,7 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                             {' '}
                             · {req.proposedAssigneeName}
                             {targetMetric
-                              ? ` (${targetMetric.effectiveTotalHours.toFixed(1)}h load)`
+                              ? ` (${t('web_hours_load', { hours: targetMetric.effectiveTotalHours.toFixed(1) })})`
                               : ''}
                           </span>
                         ) : null}
@@ -289,7 +307,7 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                   </div>
 
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    <span className="font-medium text-slate-900">Reason:</span> {req.reason}
+                    <span className="font-medium text-slate-900">{t('web_reason_prefix')}</span> {req.reason}
                   </p>
 
                   {req.status !== 'pending' && (
@@ -299,9 +317,9 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                           req.status === 'approved' ? 'text-emerald-700' : 'text-red-700'
                         }`}
                       >
-                        {req.status === 'approved' ? 'Approved' : 'Denied'}
+                        {req.status === 'approved' ? t('approval_approved') : t('approval_denied')}
                       </span>
-                      {req.reviewedByName ? ` by ${req.reviewedByName}` : ''}
+                      {req.reviewedByName ? ` ${t('web_by_reviewer', { name: req.reviewedByName })}` : ''}
                       {req.reviewNote ? ` — ${req.reviewNote}` : ''}
                     </div>
                   )}
@@ -317,7 +335,7 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                       onChange={(e) =>
                         setReviewNotes((prev) => ({ ...prev, [req.id]: e.target.value }))
                       }
-                      placeholder="Optional manager note..."
+                      placeholder={t('optional_review_note')}
                       className="w-full px-3 py-1.5 text-xs bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                     />
                     <div className="flex items-center gap-2 w-full sm:w-auto lg:w-full justify-end">
@@ -328,7 +346,7 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                         className="flex-1 lg:flex-none inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-red-700 bg-white border border-red-200 rounded-lg hover:bg-red-50 disabled:opacity-50 transition-colors cursor-pointer"
                       >
                         <X className="w-3.5 h-3.5" />
-                        Deny
+                        {t('btn_deny')}
                       </button>
                       <button
                         type="button"
@@ -337,7 +355,7 @@ export const ManagerApprovalsView: React.FC<ManagerApprovalsViewProps> = ({
                         className="flex-1 lg:flex-none inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50 transition-colors cursor-pointer"
                       >
                         <Check className="w-3.5 h-3.5" />
-                        Approve
+                        {t('btn_approve')}
                       </button>
                     </div>
                   </div>

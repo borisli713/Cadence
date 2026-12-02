@@ -7,6 +7,7 @@ import {
   submitTimeOffRequest,
 } from '../services/firestoreService';
 import { formatIsoDateLocal, parseIsoDateLocal } from '../utils/calendarExport';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface TimeOffRequestsViewProps {
   profile: UserProfile;
@@ -26,6 +27,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
   timeOffRequests,
   onNotifyBanner,
 }) => {
+  const { t } = useLanguage();
   const isManager = profile.role === 'manager';
   const [filter, setFilter] = useState<'all' | TimeOffStatus>('pending');
   const [notesById, setNotesById] = useState<Record<string, string>>({});
@@ -76,11 +78,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       });
       setShowModal(false);
       setReason('');
-      onNotifyBanner(
-        effectiveEnd === startDate
-          ? `Time off request submitted for ${startDate}.`
-          : `Time off request submitted for ${startDate} to ${effectiveEnd}.`
-      );
+      onNotifyBanner(t('vm_banner_time_off_submitted'));
     } finally {
       setSubmitting(false);
     }
@@ -97,8 +95,8 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       await reviewTimeOffRequest(request, decision, profile, note);
       onNotifyBanner(
         decision === 'approved'
-          ? `Approved time off for ${request.staffName} (${request.startDate}–${request.endDate}). Auto-scheduler will keep these dates off.`
-          : `Denied time off request for ${request.staffName}.`
+          ? t('vm_banner_time_off_approved', [request.staffName])
+          : t('vm_banner_time_off_denied', [request.staffName])
       );
     } finally {
       setBusyId(null);
@@ -109,7 +107,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
     setBusyId(request.id);
     try {
       await deleteTimeOffRequest(request.id);
-      onNotifyBanner('Pending time off request withdrawn.');
+      onNotifyBanner(t('vm_banner_time_off_withdrawn'));
     } finally {
       setBusyId(null);
     }
@@ -121,10 +119,10 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Time Off Requests
+            {t('time_off_title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Staff submit unavailable dates; approved requests automatically exclude them from fairness scheduling on those off days.
+            {t('time_off_subtitle')}
           </p>
         </div>
 
@@ -139,7 +137,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          Request Time Off
+          {t('btn_request')}
         </button>
       </div>
 
@@ -147,10 +145,10 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
         {(
           [
-            { key: 'pending', label: `Pending (${counts.pending})` },
-            { key: 'approved', label: `Approved (${counts.approved})` },
-            { key: 'denied', label: `Denied (${counts.denied})` },
-            { key: 'all', label: `All (${counts.all})` },
+            { key: 'pending', label: t('web_pending_count', { count: counts.pending }) },
+            { key: 'approved', label: t('web_approved_count', { count: counts.approved }) },
+            { key: 'denied', label: t('web_denied_count', { count: counts.denied }) },
+            { key: 'all', label: t('web_all_count', { count: counts.all }) },
           ] as const
         ).map((tab) => (
           <button
@@ -170,7 +168,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
 
       {!isManager && (
         <div className="bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700">
-          Viewing your personal time off requests. Once approved by a manager, auto-scheduling will never assign you on those dates.
+          {t('web_timeoff_staff_notice')}
         </div>
       )}
 
@@ -180,7 +178,16 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
           <div className="p-10 text-center space-y-2">
             <CalendarOff className="w-6 h-6 text-slate-300 mx-auto" />
             <p className="text-sm text-slate-500">
-              No {filter === 'all' ? '' : `${filter} `}time off requests found.
+              {t('web_no_timeoff_found', {
+                filter:
+                  filter === 'all'
+                    ? ''
+                    : filter === 'approved'
+                    ? t('approval_approved').toLowerCase()
+                    : filter === 'denied'
+                    ? t('approval_denied').toLowerCase()
+                    : t('approval_pending').toLowerCase(),
+              })}
             </p>
           </div>
         ) : (
@@ -189,7 +196,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
             const dateLabel =
               item.startDate === item.endDate
                 ? item.startDate
-                : `${item.startDate} to ${item.endDate}`;
+                : t('web_date_range_to', { start: item.startDate, end: item.endDate });
 
             return (
               <div
@@ -205,7 +212,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                     <span className="text-slate-500">{item.department}</span>
                     <span aria-hidden="true" className="text-slate-300">·</span>
                     <span className="font-mono tabular-nums font-medium text-slate-800">
-                      {dateLabel} ({days} {days === 1 ? 'day' : 'days'})
+                      {dateLabel} ({days} {days === 1 ? t('web_days_singular') : t('web_days_plural')})
                     </span>
                     <span aria-hidden="true" className="text-slate-300">·</span>
                     <span
@@ -218,20 +225,20 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       }`}
                     >
                       {item.status === 'approved'
-                        ? 'Approved (Off Day)'
+                        ? t('web_approved_off_day')
                         : item.status === 'denied'
-                        ? 'Denied'
-                        : 'Pending Review'}
+                        ? t('approval_denied')
+                        : t('web_pending_review')}
                     </span>
                   </div>
 
                   <p className="text-xs text-slate-700 leading-relaxed">
-                    Reason: {item.reason}
+                    {t('web_reason_prefix')} {item.reason}
                   </p>
 
                   {item.status !== 'pending' && (
                     <div className="text-xs text-slate-500">
-                      Reviewed by {item.reviewedByName || 'Manager'}
+                      {t('reviewed_by_format', [item.reviewedByName || t('role_manager')])}
                       {item.reviewNote ? ` · "${item.reviewNote}"` : ''}
                     </div>
                   )}
@@ -248,7 +255,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                           [item.id]: e.target.value,
                         }))
                       }
-                      placeholder="Optional note..."
+                      placeholder={t('optional_review_note')}
                       maxLength={300}
                       className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg w-full sm:w-44 focus:outline-none focus:ring-2 focus:ring-blue-600"
                     />
@@ -259,7 +266,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       className="inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium text-red-700 bg-white border border-red-200 rounded-lg hover:bg-red-50 disabled:opacity-50 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
-                      Deny
+                      {t('btn_deny')}
                     </button>
                     <button
                       type="button"
@@ -268,7 +275,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       className="inline-flex items-center justify-center gap-1 px-3.5 py-1.5 text-xs font-medium text-white bg-emerald-700 rounded-lg hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
                     >
                       <Check className="w-3.5 h-3.5" />
-                      Approve
+                      {t('btn_approve')}
                     </button>
                   </div>
                 ) : (
@@ -281,7 +288,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 shrink-0 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
-                      Withdraw
+                      {t('btn_withdraw_request')}
                     </button>
                   )
                 )}
@@ -298,17 +305,17 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
             <div className="flex items-center justify-between">
               <div>
                 <h2 className="text-base font-semibold text-slate-900">
-                  Request Time Off
+                  {t('dialog_request_time_off')}
                 </h2>
                 <p className="text-xs text-slate-500 mt-0.5">
-                  Select dates you cannot work. Approved dates are excluded from auto-scheduling.
+                  {t('web_timeoff_modal_desc')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
                 className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
-                aria-label="Close modal"
+                aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -318,7 +325,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-700">
-                    Start Date
+                    {t('start_date_iso')}
                   </label>
                   <input
                     type="date"
@@ -334,7 +341,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-700">
-                    End Date
+                    {t('end_date_iso')}
                   </label>
                   <input
                     type="date"
@@ -348,13 +355,18 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
               </div>
 
               <div className="text-xs text-slate-500 font-mono tabular-nums">
-                Duration: {countInclusiveDays(startDate, endDate)}{' '}
-                {countInclusiveDays(startDate, endDate) === 1 ? 'day' : 'days'} off
+                {(() => {
+                  const daysCount = countInclusiveDays(startDate, endDate);
+                  return t('web_duration_days_off', {
+                    count: daysCount,
+                    unit: daysCount === 1 ? t('web_days_singular') : t('web_days_plural'),
+                  });
+                })()}
               </div>
 
               <div className="space-y-1">
                 <label className="block text-xs font-medium text-slate-700">
-                  Reason / Notes
+                  {t('web_reason_notes')}
                 </label>
                 <textarea
                   required
@@ -362,7 +374,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                   maxLength={400}
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
-                  placeholder="Personal appointment, travel, or unavoidable conflict..."
+                  placeholder={t('web_timeoff_reason_placeholder')}
                   className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
@@ -373,14 +385,14 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                   onClick={() => setShowModal(false)}
                   className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || !reason.trim()}
                   className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
                 >
-                  {submitting ? 'Submitting...' : 'Submit Time Off Request'}
+                  {submitting ? t('web_submitting') : t('web_submit_time_off_btn')}
                 </button>
               </div>
             </form>

@@ -18,6 +18,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import { auth, googleProvider } from '../firebase';
+import { useLanguage } from '../i18n/LanguageContext';
+import { LanguageSelector } from './LanguageSelector';
 import { PlatformLinksBar } from './PlatformLinksBar';
 
 interface AuthGateProps {
@@ -29,6 +31,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
   currentUser,
   onVerificationConfirmed,
 }) => {
+  const { t } = useLanguage();
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
@@ -41,35 +44,39 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
-    const t = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
-    return () => clearTimeout(t);
+    const timer = setTimeout(() => setResendCooldown((c) => c - 1), 1000);
+    return () => clearTimeout(timer);
   }, [resendCooldown]);
 
   const mapAuthError = (err: unknown): string => {
     const code = (err as { code?: string })?.code || '';
     if (code === 'auth/operation-not-allowed') {
       setProviderDisabledHelp(true);
-      return 'Email/Password sign-in is not enabled yet in Firebase Authentication for this project.';
+      return t('auth_fb_operation_not_allowed');
     }
     if (code === 'auth/email-already-in-use') {
-      return 'An account with this email already exists. Switch to Sign In or reset your password.';
+      return t('auth_fb_email_in_use');
     }
-    if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') {
-      return 'Invalid email or password. Please check your credentials and try again.';
+    if (
+      code === 'auth/invalid-credential' ||
+      code === 'auth/wrong-password' ||
+      code === 'auth/user-not-found'
+    ) {
+      return t('auth_fb_invalid_credential');
     }
     if (code === 'auth/weak-password') {
-      return 'Password must be at least 6 characters long.';
+      return t('auth_fb_weak_password');
     }
     if (code === 'auth/invalid-email') {
-      return 'Please enter a valid email address.';
+      return t('auth_fb_invalid_email');
     }
     if (code === 'auth/too-many-requests') {
-      return 'Too many attempts. Wait a moment before requesting another verification email.';
+      return t('auth_fb_too_many_requests');
     }
     if (code === 'auth/popup-closed-by-user') {
-      return 'Google sign-in popup was closed before completion.';
+      return t('web_auth_popup_closed');
     }
-    return err instanceof Error ? err.message : 'Authentication failed.';
+    return err instanceof Error ? err.message : t('err_unable_sign_in');
   };
 
   const handleEmailSubmit = async (e: React.FormEvent) => {
@@ -87,13 +94,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         }
         await sendEmailVerification(cred.user);
         setResendCooldown(30);
-        setInfoMsg(
-          `Verification link sent to ${cred.user.email}. Open your inbox and click the link to unlock access.`
-        );
+        setInfoMsg(t('info_verification_sent', [cred.user.email || email.trim()]));
       } else {
         const cred = await signInWithEmailAndPassword(auth, email.trim(), password);
         if (!cred.user.emailVerified) {
-          setInfoMsg('Your email is not verified yet. Check your inbox or resend the verification link below.');
+          setInfoMsg(t('info_verify_before_workspace', [cred.user.email || email.trim()]));
         }
       }
     } catch (err) {
@@ -118,7 +123,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
   const handlePasswordReset = async () => {
     if (!email.trim()) {
-      setErrorMsg('Enter your email address first to receive a password reset link.');
+      setErrorMsg(t('auth_fb_invalid_email'));
       return;
     }
     setErrorMsg(null);
@@ -126,7 +131,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
     setBusy(true);
     try {
       await sendPasswordResetEmail(auth, email.trim());
-      setInfoMsg(`Password reset email sent to ${email.trim()}.`);
+      setInfoMsg(t('info_reset_link_sent', [email.trim()]));
     } catch (err) {
       setErrorMsg(mapAuthError(err));
     } finally {
@@ -142,7 +147,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
     try {
       await sendEmailVerification(currentUser);
       setResendCooldown(30);
-      setInfoMsg(`Verification email re-sent to ${currentUser.email}.`);
+      setInfoMsg(t('info_fresh_verification_sent', [currentUser.email || '']));
     } catch (err) {
       setErrorMsg(mapAuthError(err));
     } finally {
@@ -158,9 +163,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
     try {
       await onVerificationConfirmed();
       if (!auth.currentUser?.emailVerified) {
-        setErrorMsg(
-          'Email verification has not been completed yet. Click the verification link in your email inbox, then check again.'
-        );
+        setErrorMsg(t('err_email_not_verified_yet'));
       }
     } catch (err) {
       setErrorMsg(mapAuthError(err));
@@ -174,18 +177,20 @@ export const AuthGate: React.FC<AuthGateProps> = ({
     return (
       <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full mx-auto bg-white border border-slate-200 rounded-xl p-8 space-y-6">
-          <div className="space-y-2">
+          <div className="flex items-center justify-between gap-2">
             <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-700">
-              <Clock className="w-4 h-4" />
-              <span>Email verification required</span>
+              <Clock className="w-4 h-4 shrink-0" />
+              <span>{t('email_verification_required')}</span>
             </div>
+            <LanguageSelector />
+          </div>
+
+          <div className="space-y-2">
             <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
-              Verify your work email
+              {t('web_auth_verify_heading')}
             </h1>
             <p className="text-sm text-slate-600 leading-relaxed">
-              We sent a verification link to{' '}
-              <span className="font-medium text-slate-900">{currentUser.email}</span>.
-              Shift reporting, approvals, and push alerts unlock immediately after verification.
+              {t('web_auth_verify_body', { email: currentUser.email || '' })}
             </p>
           </div>
 
@@ -209,7 +214,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer"
             >
               <CheckCircle2 className="w-4 h-4" />
-              {busy ? 'Checking verification...' : "I've Verified — Continue"}
+              {busy ? t('web_auth_checking_verify') : t('web_auth_verified_continue')}
             </button>
 
             <button
@@ -220,20 +225,22 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             >
               <RefreshCw className="w-4 h-4" />
               {resendCooldown > 0
-                ? `Resend Verification Email (${resendCooldown}s)`
-                : 'Resend Verification Email'}
+                ? t('web_auth_resend_cooldown', { seconds: resendCooldown })
+                : t('verify_email_resend_button')}
             </button>
           </div>
 
           <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
-            <span>Signed in as {currentUser.email}</span>
+            <span className="truncate">
+              {t('web_auth_signed_in_as', { email: currentUser.email || '' })}
+            </span>
             <button
               type="button"
               onClick={() => signOut(auth)}
-              className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-900 cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-900 shrink-0 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
-              Sign out
+              {t('sign_out')}
             </button>
           </div>
         </div>
@@ -252,30 +259,32 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         {/* Left Operational Context Column */}
         <div className="lg:col-span-5 bg-slate-900 text-slate-100 p-8 flex flex-col justify-between space-y-8">
           <div className="space-y-4">
-            <div className="text-lg font-bold tracking-tight text-white">Cadence</div>
+            <div className="text-lg font-bold tracking-tight text-white">
+              {t('app_name')}
+            </div>
             <h1 className="text-2xl font-semibold tracking-tight text-white leading-snug">
-              Shift Reporting &amp; Fair Scheduling
+              {t('tagline')}
             </h1>
             <p className="text-sm text-slate-300 leading-relaxed">
-              Verified staff shift logging, one-click manager schedule approvals, real-time push alerts, and equitable working-time allocation.
+              {t('web_auth_subtitle_hero')}
             </p>
           </div>
 
           <div className="space-y-4 text-xs text-slate-300 border-t border-slate-800 pt-6">
             <div className="flex items-start gap-2.5">
               <ShieldCheck className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-              <span>Email verification enforced before accessing shift schedules and reports.</span>
+              <span>{t('web_auth_bullet_verify')}</span>
             </div>
             <div className="flex items-start gap-2.5">
               <Mail className="w-4 h-4 text-blue-400 shrink-0 mt-0.5" />
-              <span>Instant push status updates when managers approve, deny, or accept all changes.</span>
+              <span>{t('web_auth_bullet_push')}</span>
             </div>
           </div>
         </div>
 
         {/* Right Form Column */}
         <div className="lg:col-span-7 p-8 space-y-6">
-          <div className="flex items-center justify-between gap-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <div className="inline-flex p-1 bg-slate-100 rounded-lg">
               <button
                 type="button"
@@ -290,7 +299,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Sign In
+                {t('auth_mode_sign_in')}
               </button>
               <button
                 type="button"
@@ -305,9 +314,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     : 'text-slate-600 hover:text-slate-900'
                 }`}
               >
-                Create Account
+                {t('auth_mode_sign_up')}
               </button>
             </div>
+
+            <LanguageSelector />
           </div>
 
           {errorMsg && (
@@ -315,11 +326,11 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <p>{errorMsg}</p>
               {providerDisabledHelp && (
                 <div className="pt-1 border-t border-red-200 text-slate-700 space-y-1">
-                  <p className="font-medium">How to enable Email/Password in Firebase Console:</p>
+                  <p className="font-medium">{t('web_auth_provider_help_title')}</p>
                   <ol className="list-decimal list-inside space-y-0.5">
-                    <li>Open Firebase Console for project silken-eye-377716.</li>
-                    <li>Go to Authentication &rarr; Sign-in method &rarr; Add new provider.</li>
-                    <li>Enable Email/Password and save, or sign in instantly with Google below.</li>
+                    <li>{t('web_auth_provider_help_1', { project: 'silken-eye-377716' })}</li>
+                    <li>{t('web_auth_provider_help_2')}</li>
+                    <li>{t('web_auth_provider_help_3')}</li>
                   </ol>
                 </div>
               )}
@@ -336,7 +347,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             {mode === 'register' && (
               <div className="space-y-1.5">
                 <label htmlFor="auth-name" className="block text-xs font-medium text-slate-700">
-                  Full Name
+                  {t('full_name_label')}
                 </label>
                 <input
                   id="auth-name"
@@ -353,7 +364,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
             <div className="space-y-1.5">
               <label htmlFor="auth-email" className="block text-xs font-medium text-slate-700">
-                Work Email
+                {t('web_auth_work_email')}
               </label>
               <input
                 id="auth-email"
@@ -369,7 +380,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
                 <label htmlFor="auth-password" className="block text-xs font-medium text-slate-700">
-                  Password
+                  {t('password_label')}
                 </label>
                 {mode === 'signin' && (
                   <button
@@ -377,7 +388,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                     onClick={handlePasswordReset}
                     className="text-xs text-blue-700 hover:underline cursor-pointer"
                   >
-                    Forgot password?
+                    {t('forgot_password')}
                   </button>
                 )}
               </div>
@@ -388,7 +399,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Minimum 6 characters"
+                placeholder={t('min_6_chars')}
                 className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
               />
             </div>
@@ -399,10 +410,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               className="w-full px-4 py-2.5 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors cursor-pointer"
             >
               {busy
-                ? 'Processing...'
+                ? t('web_auth_processing')
                 : mode === 'register'
-                ? 'Create Account & Send Verification Email'
-                : 'Sign In with Email'}
+                ? t('web_auth_create_and_verify')
+                : t('web_auth_sign_in_email_btn')}
             </button>
           </form>
 
@@ -411,7 +422,9 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               <div className="w-full border-t border-slate-200" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="px-2 bg-white text-slate-500">or continue with verified Google account</span>
+              <span className="px-2 bg-white text-slate-500">
+                {t('web_auth_or_google')}
+              </span>
             </div>
           </div>
 
@@ -439,7 +452,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"
               />
             </svg>
-            Sign in with Google
+            {t('web_auth_google_btn')}
           </button>
         </div>
       </div>

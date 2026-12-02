@@ -10,6 +10,7 @@ import {
   dispatchBrowserPushNotification,
   PushSupportState,
 } from '../utils/notifications';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface NotificationsViewProps {
   profile: UserProfile;
@@ -26,6 +27,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
   onRequestPushPermission,
   onNotifyBanner,
 }) => {
+  const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
   const myNotifications = notifications.filter((n) => n.recipientUid === profile.uid);
   const unreadIds = myNotifications.filter((n) => !n.isRead).map((n) => n.id);
@@ -35,7 +37,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
     setBusy(true);
     try {
       await markAllNotificationsRead(unreadIds);
-      onNotifyBanner('All shift notifications marked as read.');
+      onNotifyBanner(t('vm_banner_all_read'));
     } finally {
       setBusy(false);
     }
@@ -46,24 +48,24 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
     try {
       await sendTestPushNotificationRecord(profile);
       await dispatchBrowserPushNotification(
-        'Shift Status Alert Test',
-        `Live push notifications are active for ${profile.displayName}.`,
+        t('web_notif_test_title'),
+        t('web_notif_test_body', { name: profile.displayName }),
         `test-${Date.now()}`
       );
-      onNotifyBanner('Test shift notification dispatched.');
+      onNotifyBanner(t('vm_banner_test_alert_sent'));
     } finally {
       setBusy(false);
     }
   };
 
   const formatCategory = (cat: PushNotificationRecord['category']) => {
-    if (cat === 'shift_approved') return 'Approved';
-    if (cat === 'shift_denied') return 'Denied';
-    if (cat === 'fairness_rebalanced') return 'Fairness Arranged';
-    if (cat === 'report_verified') return 'Report Reviewed';
-    if (cat === 'time_off_approved') return 'Time Off Approved';
-    if (cat === 'time_off_denied') return 'Time Off Denied';
-    return 'Shift Assigned';
+    if (cat === 'shift_approved') return t('notif_cat_shift_approved');
+    if (cat === 'shift_denied') return t('notif_cat_shift_denied');
+    if (cat === 'fairness_rebalanced') return t('notif_cat_fairness_rebalanced');
+    if (cat === 'report_verified') return t('notif_cat_report_verified');
+    if (cat === 'time_off_approved') return t('notif_cat_time_off_approved');
+    if (cat === 'time_off_denied') return t('notif_cat_time_off_denied');
+    return t('notif_cat_shift_assigned');
   };
 
   return (
@@ -71,10 +73,10 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Push Notifications
+            {t('notifications_title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Real-time browser push alerts and inbox history for shift approvals, denials, and fairness reassignments.
+            {t('notifications_subtitle')}
           </p>
         </div>
 
@@ -86,7 +88,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
           >
             <Send className="w-3.5 h-3.5" />
-            Test Alert
+            {t('btn_test_alert')}
           </button>
           <button
             type="button"
@@ -95,7 +97,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
             className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 disabled:opacity-40 cursor-pointer"
           >
             <CheckCheck className="w-3.5 h-3.5" />
-            Mark All Read ({unreadIds.length})
+            {t('btn_mark_all_read_count', [unreadIds.length])}
           </button>
         </div>
       </div>
@@ -108,7 +110,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
           </div>
           <div className="space-y-1">
             <div className="text-sm font-semibold text-slate-900">
-              Browser Desktop &amp; Mobile Push Alerts:{' '}
+              {t('web_push_status_prefix')}{' '}
               <span
                 className={
                   pushPermission === 'granted'
@@ -119,16 +121,16 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
                 }
               >
                 {pushPermission === 'granted'
-                  ? 'Enabled'
+                  ? t('web_push_enabled')
                   : pushPermission === 'denied'
-                  ? 'Blocked in Browser Settings'
+                  ? t('web_push_blocked')
                   : pushPermission === 'unsupported'
-                  ? 'In-App Alerts Active'
-                  : 'Permission Needed'}
+                  ? t('web_push_in_app')
+                  : t('web_push_needed')}
               </span>
             </div>
             <p className="text-xs text-slate-500">
-              Receive instant OS-level notifications whenever a manager approves or denies a schedule change or rebalances an overlap.
+              {t('web_push_desc')}
             </p>
           </div>
         </div>
@@ -140,7 +142,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
             className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Bell className="w-3.5 h-3.5" />
-            Enable Push Alerts
+            {t('btn_enable_device_alerts')}
           </button>
         )}
       </div>
@@ -149,7 +151,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
       <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
         {myNotifications.length === 0 ? (
           <div className="p-10 text-center text-sm text-slate-500">
-            No shift status notifications yet.
+            {t('empty_notifications_title')}
           </div>
         ) : (
           myNotifications.map((item) => (
@@ -179,7 +181,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
                   {!item.isRead && (
                     <>
                       <span aria-hidden="true" className="text-slate-300">·</span>
-                      <span className="text-blue-700 font-semibold">Unread</span>
+                      <span className="text-blue-700 font-semibold">{t('badge_unread')}</span>
                     </>
                   )}
                 </div>
@@ -192,7 +194,7 @@ export const NotificationsView: React.FC<NotificationsViewProps> = ({
                 className="shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer"
               >
                 <Check className="w-3.5 h-3.5" />
-                {item.isRead ? 'Mark Unread' : 'Mark Read'}
+                {item.isRead ? t('btn_mark_unread') : t('btn_mark_read')}
               </button>
             </div>
           ))

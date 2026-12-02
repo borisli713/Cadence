@@ -56,9 +56,12 @@ export function getTimestampMillis(value: unknown): number {
   return d ? d.getTime() : 0;
 }
 
-export function formatDateTimeCompact(value: unknown): string {
+export function formatDateTimeCompact(
+  value: unknown,
+  pendingLabel = 'Pending timestamp'
+): string {
   const d = parseFirestoreTimestamp(value);
-  if (!d) return 'Pending timestamp';
+  if (!d) return pendingLabel;
 
   const year = d.getFullYear();
   const month = String(d.getMonth() + 1).padStart(2, '0');
@@ -70,11 +73,15 @@ export function formatDateTimeCompact(value: unknown): string {
   return `${year}-${month}-${day} ${hours}:${minutes}:${seconds}`;
 }
 
-export function formatTimestampHuman(value: unknown): string {
+export function formatTimestampHuman(
+  value: unknown,
+  locale = 'en-US',
+  awaitingLabel = 'Awaiting server sync'
+): string {
   const d = parseFirestoreTimestamp(value);
-  if (!d) return 'Awaiting server sync';
+  if (!d) return awaitingLabel;
 
-  return d.toLocaleString('en-US', {
+  return d.toLocaleString(locale, {
     month: 'short',
     day: 'numeric',
     year: 'numeric',

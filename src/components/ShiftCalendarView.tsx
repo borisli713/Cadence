@@ -27,6 +27,7 @@ import {
   getWeekDates,
   parseIsoDateLocal,
 } from '../utils/calendarExport';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ShiftCalendarViewProps {
   profile: UserProfile;
@@ -69,8 +70,6 @@ type DayTimelineBlock =
       isFullDay: boolean;
     };
 
-const WEEKDAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
-
 export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
   profile,
   shifts,
@@ -87,6 +86,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
   onQuickSelectOpenWindow,
   onNotifyBanner,
 }) => {
+  const { t, formatWeekdayShort, formatDate } = useLanguage();
   const isManager = profile.role === 'manager';
   const [granularity, setGranularity] = useState<'week' | 'month'>('week');
   const [inspectedShift, setInspectedShift] = useState<Shift | null>(null);
@@ -140,21 +140,19 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
 
   const periodLabel = useMemo(() => {
     if (granularity === 'month') {
-      return anchorDate.toLocaleDateString('en-US', {
+      return formatDate(anchorDate, {
         month: 'long',
         year: 'numeric',
       });
     }
-    const start = parseIsoDateLocal(weekDates[0]);
-    const end = parseIsoDateLocal(weekDates[6]);
-    const startTxt = start.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
-    const endTxt = end.toLocaleDateString('en-US', {
+    const startTxt = formatDate(weekDates[0], { month: 'short', day: 'numeric' });
+    const endTxt = formatDate(weekDates[6], {
       month: 'short',
       day: 'numeric',
       year: 'numeric',
     });
     return `${startTxt} – ${endTxt}`;
-  }, [granularity, anchorDate, weekDates]);
+  }, [granularity, anchorDate, weekDates, formatDate]);
 
   const handleStep = (dir: -1 | 1) => {
     if (granularity === 'week') {
@@ -174,15 +172,15 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
 
   const handleExportVisible = () => {
     if (visibleShiftsForExport.length === 0) {
-      onNotifyBanner('No shifts in the current view to export.');
+      onNotifyBanner(t('web_banner_no_shifts_to_export'));
       return;
     }
     downloadIcsFile(
       visibleShiftsForExport,
       `cadence-team-${selectedWeekMonday}.ics`,
-      'Cadence Team Shift Schedule'
+      t('schedule_fairness_title')
     );
-    onNotifyBanner(`Exported ${visibleShiftsForExport.length} shift(s) to .ics calendar file.`);
+    onNotifyBanner(t('web_banner_exported_ics', { count: visibleShiftsForExport.length }));
   };
 
   const handleExportMine = () => {
@@ -191,15 +189,15 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
         ? myVisibleShifts
         : shifts.filter((s) => s.assignedUid === profile.uid);
     if (source.length === 0) {
-      onNotifyBanner('You do not have any assigned shifts to export yet.');
+      onNotifyBanner(t('web_banner_no_shifts_export'));
       return;
     }
     downloadIcsFile(
       source,
       `cadence-my-shifts-${selectedWeekMonday}.ics`,
-      `${profile.displayName} Shifts`
+      `${profile.displayName} ${t('my_schedule_title')}`
     );
-    onNotifyBanner(`Exported ${source.length} of your shift(s) to .ics calendar file.`);
+    onNotifyBanner(t('web_banner_exported_ics', { count: source.length }));
   };
 
   const [submittingShiftId, setSubmittingShiftId] = useState<string | null>(null);
@@ -241,36 +239,38 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
       const mySub = getMyMatchingSubmission(shift);
       const count = getMatchingSubmissionsCount(shift);
       if (mySub) {
-        return <span className="text-blue-700 font-medium">Open · You Submitted</span>;
+        return <span className="text-blue-700 font-medium">{t('web_open_you_submitted')}</span>;
       }
       if (isManager && count > 0) {
-        return <span className="text-blue-700 font-medium">Open · {count} Submitted</span>;
+        return (
+          <span className="text-blue-700 font-medium">
+            {t('web_open_n_submitted', { count })}
+          </span>
+        );
       }
-      return <span className="text-slate-500">Open (Unassigned)</span>;
+      return <span className="text-slate-500">{t('web_open_unassigned_label')}</span>;
     }
     if (shift.status === 'conflict' || shift.candidateUids.length > 1) {
-      return <span className="text-amber-700 font-medium">Overlap</span>;
+      return <span className="text-amber-700 font-medium">{t('status_conflict')}</span>;
     }
     if (shift.status === 'pending_change') {
-      return <span className="text-amber-700 font-medium">Change Pending</span>;
+      return <span className="text-amber-700 font-medium">{t('status_pending_change')}</span>;
     }
     if (shift.status === 'completed') {
-      return <span className="text-emerald-700 font-medium">Completed</span>;
+      return <span className="text-emerald-700 font-medium">{t('status_completed')}</span>;
     }
-    return <span className="text-slate-500">Scheduled</span>;
+    return <span className="text-slate-500">{t('status_scheduled')}</span>;
   };
 
   const buildDayTimelineBlocks = (dateIso: string): DayTimelineBlock[] => {
     const dayShifts = shiftsByDate.get(dateIso) || [];
 
     if (!isFullScheduleView) {
-      // Filtered mode (e.g. My Shifts, Open / Blank, Completed, or search)
       const refShifts = referenceByDate.get(dateIso) || dayShifts;
       const partition = partitionDayTimeline(dateIso, refShifts);
       const filteredSet = new Set(dayShifts.map((s) => s.id));
       const blocks: DayTimelineBlock[] = [];
 
-      // Always keep matching assigned shifts
       for (const s of dayShifts) {
         if (s.status !== 'open' && Boolean(s.assignedUid)) {
           blocks.push({
@@ -284,7 +284,6 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
         }
       }
 
-      // Only show open gaps that do not overlap assigned shifts
       const hasOpenInFilter = dayShifts.some((s) => s.status === 'open' || !s.assignedUid);
       if (hasOpenInFilter) {
         for (const gap of partition.openGaps) {
@@ -319,9 +318,6 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
       return blocks;
     }
 
-    // Full schedule view: dynamic non-overlapping split per day!
-    // - 0 assigned shifts -> 1 full-day column (08:00–22:00)
-    // - >=1 assigned shifts -> split around assigned shift(s) with zero time overlap
     const partition = partitionDayTimeline(dateIso, dayShifts);
     const blocks: DayTimelineBlock[] = [];
 
@@ -378,7 +374,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
               type="button"
               onClick={() => handleStep(-1)}
               className="p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
-              aria-label="Previous period"
+              aria-label={t('cd_previous_period')}
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -387,13 +383,13 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
               onClick={() => onChangeWeekMonday(getMondayOfWeek(todayIso))}
               className="px-3 py-1.5 text-xs font-medium text-slate-700 border-x border-slate-200 hover:bg-slate-50 cursor-pointer"
             >
-              Today
+              {t('today_label')}
             </button>
             <button
               type="button"
               onClick={() => handleStep(1)}
               className="p-2 text-slate-600 hover:bg-slate-50 hover:text-slate-900 cursor-pointer"
-              aria-label="Next period"
+              aria-label={t('cd_next_period')}
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -413,7 +409,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Week
+              {t('week_label')}
             </button>
             <button
               type="button"
@@ -424,7 +420,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                   : 'text-slate-600 hover:text-slate-900'
               }`}
             >
-              Month
+              {t('month_label')}
             </button>
           </div>
         </div>
@@ -437,7 +433,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            Export My Shifts (.ics)
+            {t('export_my_ics')}
           </button>
           <button
             type="button"
@@ -445,7 +441,9 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
             className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-900 bg-slate-100 rounded-lg hover:bg-slate-200 whitespace-nowrap cursor-pointer"
           >
             <Download className="w-3.5 h-3.5" />
-            Export {granularity === 'week' ? 'Week' : 'Month'} (.ics)
+            {t('web_export_period_ics', {
+              period: granularity === 'week' ? t('week_label') : t('month_label'),
+            })}
           </button>
         </div>
       </div>
@@ -468,7 +466,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                     }`}
                   >
                     <span className="text-xs font-medium text-slate-600">
-                      {WEEKDAY_SHORT[idx]}
+                      {formatWeekdayShort(idx)}
                     </span>
                     <span
                       className={`text-xs font-mono tabular-nums font-semibold ${
@@ -482,7 +480,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                   <div className="p-2 flex flex-col gap-2 flex-1 min-h-[380px]">
                     {blocks.length === 0 ? (
                       <div className="flex-1 flex items-center justify-center text-[11px] text-slate-400">
-                        No matching shifts
+                        {t('web_no_matching_shifts')}
                       </div>
                     ) : (
                       blocks.map((block) => {
@@ -529,28 +527,28 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                                 </div>
                                 <div className="text-xs font-semibold text-slate-900 truncate">
                                   {block.isFullDay
-                                    ? 'Full Day Coverage (Open)'
-                                    : 'Open Shift Gap'}
+                                    ? t('web_full_day_open')
+                                    : t('web_open_shift_gap')}
                                 </div>
                                 <div className="text-[11px] text-slate-600 truncate">
-                                  Unassigned · 1 worker max
+                                  {t('web_unassigned_one_worker')}
                                 </div>
                               </div>
 
                               <div className="text-[11px]">
                                 {mySub ? (
                                   <span className="text-blue-700 font-medium">
-                                    Open · You Submitted
+                                    {t('web_open_you_submitted')}
                                   </span>
                                 ) : isManager && subCount > 0 ? (
                                   <span className="text-blue-700 font-medium">
-                                    Open · {subCount} Submitted
+                                    {t('web_open_n_submitted', { count: subCount })}
                                   </span>
                                 ) : (
                                   <span className="text-slate-500">
                                     {isManager
-                                      ? 'Open · Click to assign'
-                                      : 'Open · Click to submit'}
+                                      ? t('web_open_click_assign')
+                                      : t('web_open_click_submit')}
                                   </span>
                                 )}
                               </div>
@@ -597,7 +595,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                                 {shift.title}
                               </div>
                               <div className="text-[11px] text-slate-600 truncate">
-                                {shift.assignedName || 'Unassigned'} · {shift.department}
+                                {shift.assignedName || t('web_unassigned')} · {shift.department}
                               </div>
                             </div>
                             <div className="text-[11px]">{renderStatusText(shift)}</div>
@@ -615,9 +613,9 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
         /* Month Grid */
         <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
           <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50/60">
-            {WEEKDAY_SHORT.map((d) => (
-              <div key={d} className="py-2 px-3 text-xs font-medium text-slate-500 text-center">
-                {d}
+            {[0, 1, 2, 3, 4, 5, 6].map((idx) => (
+              <div key={idx} className="py-2 px-3 text-xs font-medium text-slate-500 text-center">
+                {formatWeekdayShort(idx)}
               </div>
             ))}
           </div>
@@ -672,7 +670,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                             }}
                             className="w-full text-left px-1.5 py-1 rounded text-[11px] truncate border bg-slate-50 border-dashed border-slate-300 text-slate-600 cursor-pointer"
                           >
-                            <span className="font-mono tabular-nums">{block.startTime}</span> Open
+                            <span className="font-mono tabular-nums">{block.startTime}</span> {t('web_open_short')}
                           </button>
                         );
                       }
@@ -695,7 +693,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                           }`}
                         >
                           <span className="font-mono tabular-nums">{shift.startTime}</span>{' '}
-                          {isOpen ? 'Open' : shift.assignedName.split(' ')[0]}
+                          {isOpen ? t('web_open_short') : shift.assignedName.split(' ')[0]}
                         </button>
                       );
                     })}
@@ -708,7 +706,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                         }}
                         className="text-[10px] font-medium text-blue-700 hover:underline px-1 cursor-pointer"
                       >
-                        +{blocks.length - 3} more
+                        {t('web_more_count', { count: blocks.length - 3 })}
                       </button>
                     )}
                   </div>
@@ -740,7 +738,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                 type="button"
                 onClick={() => setInspectedShift(null)}
                 className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
-                aria-label="Close shift details"
+                aria-label={t('web_close_shift_details')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -748,13 +746,13 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
 
             <div className="p-3.5 bg-slate-50 border border-slate-200 rounded-lg space-y-1.5 text-xs">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Assigned Staff</span>
+                <span className="text-slate-500">{t('web_assigned_staff_col')}</span>
                 <span className="font-medium text-slate-900">
-                  {inspectedShift.assignedName || 'Unassigned (Left Blank)'}
+                  {inspectedShift.assignedName || t('web_unassigned_left_blank')}
                 </span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500">Status</span>
+                <span className="text-slate-500">{t('web_col_status')}</span>
                 {renderStatusText(inspectedShift)}
               </div>
               {inspectedShift.fairnessNote && (
@@ -773,9 +771,9 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                   <div className="p-3.5 bg-blue-50/50 border border-blue-200 rounded-lg flex items-center justify-between gap-3">
                     <div className="text-xs text-slate-700">
                       {mySub ? (
-                        <span>You submitted availability for this shift.</span>
+                        <span>{t('web_you_submitted_slot')}</span>
                       ) : (
-                        <span>This slot is open. Submit to become eligible for assignment.</span>
+                        <span>{t('web_slot_open_submit_hint')}</span>
                       )}
                     </div>
                     {mySub ? (
@@ -793,7 +791,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Check className="w-3.5 h-3.5 text-blue-700" />
-                        {isBusy ? 'Updating...' : 'Withdraw'}
+                        {isBusy ? t('web_updating') : t('btn_withdraw_submission')}
                       </button>
                     ) : (
                       <button
@@ -810,7 +808,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                         className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap shrink-0 cursor-pointer"
                       >
                         <Hand className="w-3.5 h-3.5" />
-                        {isBusy ? 'Submitting...' : 'Submit for Shift'}
+                        {isBusy ? t('web_submitting') : t('web_submit_for_shift')}
                       </button>
                     )}
                   </div>
@@ -819,7 +817,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
 
             {/* Calendar Export Options */}
             <div className="space-y-2">
-              <div className="text-xs font-medium text-slate-700">Export this shift</div>
+              <div className="text-xs font-medium text-slate-700">{t('web_export_this_shift')}</div>
               <div className="grid grid-cols-2 gap-2">
                 <a
                   href={buildGoogleCalendarUrl(inspectedShift)}
@@ -828,7 +826,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50"
                 >
                   <CalendarPlus className="w-3.5 h-3.5" />
-                  Google Calendar
+                  {t('btn_google_calendar')}
                 </a>
                 <button
                   type="button"
@@ -838,12 +836,12 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                       `shift-${inspectedShift.date}-${inspectedShift.id}.ics`,
                       inspectedShift.title
                     );
-                    onNotifyBanner('Downloaded .ics calendar event.');
+                    onNotifyBanner(t('web_banner_ics_downloaded'));
                   }}
                   className="inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
-                  Download .ics
+                  {t('web_download_ics')}
                 </button>
               </div>
             </div>
@@ -862,7 +860,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                     className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 cursor-pointer"
                   >
                     <Pencil className="w-3.5 h-3.5" />
-                    Edit Shift
+                    {t('dialog_edit_shift')}
                   </button>
                   <button
                     type="button"
@@ -874,7 +872,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                     className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-red-700 bg-white border border-red-200 rounded-lg hover:bg-red-50 cursor-pointer"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
-                    Delete
+                    {t('btn_delete')}
                   </button>
                 </div>
               ) : (
@@ -894,7 +892,7 @@ export const ShiftCalendarView: React.FC<ShiftCalendarViewProps> = ({
                     className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                   >
                     <ArrowRightLeft className="w-3.5 h-3.5" />
-                    Request Change
+                    {t('btn_request_change')}
                   </button>
                 )}
             </div>

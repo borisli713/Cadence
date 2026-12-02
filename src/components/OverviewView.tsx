@@ -17,6 +17,7 @@ import {
   UserProfile,
 } from '../types';
 import { detectOverlaps } from '../utils/fairness';
+import { useLanguage } from '../i18n/LanguageContext';
 import { WeeklySummaryCard } from './WeeklySummaryCard';
 
 interface OverviewViewProps {
@@ -40,6 +41,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
   onNavigate,
   onOpenNewReport,
 }) => {
+  const { t } = useLanguage();
   const isManager = profile.role === 'manager';
   const myStaffRecord = staffDirectory.find((s) => s.uid === profile.uid);
   const myShifts = shifts.filter((s) => s.assignedUid === profile.uid && s.status !== 'completed');
@@ -55,10 +57,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Operations Overview
+            {t('web_overview_title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            {profile.displayName} · {profile.department} · {isManager ? 'Manager Access' : 'Staff Member'}
+            {profile.displayName} · {profile.department} · {isManager ? t('web_manager_access') : t('staff_member')}
           </p>
         </div>
         <div className="flex items-center gap-3">
@@ -68,7 +70,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <ClipboardList className="w-4 h-4" />
-            Log Shift Report
+            {t('btn_log_shift_report')}
           </button>
           {isManager && pendingChanges.length > 0 && (
             <button
@@ -76,7 +78,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
               onClick={() => onNavigate('approvals')}
               className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-slate-900 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
-              Review Approvals ({pendingChanges.length})
+              {t('btn_review_approvals_format', [pendingChanges.length])}
               <ArrowRight className="w-4 h-4" />
             </button>
           )}
@@ -86,25 +88,29 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
       {/* 4-Column Operational KPI Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-          <div className="text-xs font-medium text-slate-500">My Verified + Scheduled Hours</div>
+          <div className="text-xs font-medium text-slate-500">{t('web_kpi_my_verified_scheduled')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
             {(myWorkedHours + myScheduledHours).toFixed(1)}h
           </div>
           <div className="text-xs text-slate-500 tabular-nums">
-            {myWorkedHours.toFixed(1)}h worked · {myScheduledHours.toFixed(1)}h upcoming · Target {profile.weeklyHoursTarget}h
+            {t('web_kpi_my_hours_breakdown', {
+              worked: myWorkedHours.toFixed(1),
+              upcoming: myScheduledHours.toFixed(1),
+              target: profile.weeklyHoursTarget,
+            })}
           </div>
           <button
             type="button"
             onClick={() => onNavigate('my_schedule')}
             className="text-xs font-medium text-blue-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
-            View my assigned schedule
+            {t('web_view_my_assigned_schedule')}
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-          <div className="text-xs font-medium text-slate-500">Pending Schedule Changes</div>
+          <div className="text-xs font-medium text-slate-500">{t('web_pending_schedule_changes')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
             {pendingChanges.length}
           </div>
@@ -113,13 +119,13 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             onClick={() => onNavigate('approvals')}
             className="text-xs font-medium text-blue-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
-            {isManager ? 'Open approval queue' : 'View change requests'}
+            {isManager ? t('web_open_approval_queue') : t('web_view_change_requests')}
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-          <div className="text-xs font-medium text-slate-500">Multi-Person Overlaps</div>
+          <div className="text-xs font-medium text-slate-500">{t('web_multi_person_overlaps')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
             {overlapSummary.totalOverlappingShifts}
           </div>
@@ -129,14 +135,14 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             className="text-xs font-medium text-blue-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
             {overlapSummary.totalOverlappingShifts > 0
-              ? 'Arrange by working-time fairness'
-              : 'All time slots balanced'}
+              ? t('web_arrange_by_fairness')
+              : t('web_all_slots_balanced')}
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
 
         <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-2">
-          <div className="text-xs font-medium text-slate-500">Unread Shift Alerts</div>
+          <div className="text-xs font-medium text-slate-500">{t('web_unread_shift_alerts')}</div>
           <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
             {unreadNotifs.length}
           </div>
@@ -145,7 +151,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             onClick={() => onNavigate('notifications')}
             className="text-xs font-medium text-blue-700 hover:underline inline-flex items-center gap-1 cursor-pointer"
           >
-            Open push notification center
+            {t('web_open_push_center')}
             <ArrowRight className="w-3 h-3" />
           </button>
         </div>
@@ -166,26 +172,26 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
           <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <CalendarClock className="w-4 h-4 text-slate-500" />
-              <h2 className="text-sm font-semibold text-slate-900">Active Team Schedule</h2>
+              <h2 className="text-sm font-semibold text-slate-900">{t('section_active_team_schedule')}</h2>
             </div>
             <button
               type="button"
               onClick={() => onNavigate('schedule')}
               className="text-xs font-medium text-blue-700 hover:underline cursor-pointer"
             >
-              Manage schedule
+              {t('web_manage_schedule')}
             </button>
           </div>
 
           {shifts.length === 0 ? (
             <div className="p-8 text-center space-y-3">
-              <p className="text-sm text-slate-600">No shifts scheduled yet.</p>
+              <p className="text-sm text-slate-600">{t('empty_no_shifts_title')}</p>
               <button
                 type="button"
                 onClick={() => onNavigate('schedule')}
                 className="px-4 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 cursor-pointer"
               >
-                Create First Shift
+                {t('web_create_first_shift')}
               </button>
             </div>
           ) : (
@@ -201,29 +207,29 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                     </div>
                     <div className="text-xs text-slate-500 font-mono tabular-nums">
                       {shift.date} · {shift.startTime}–{shift.endTime} · {shift.durationHours.toFixed(1)}h ·{' '}
-                      <span className="font-sans">{shift.assignedName || 'Unassigned'}</span>
+                      <span className="font-sans">{shift.assignedName || t('web_unassigned')}</span>
                     </div>
                   </div>
                   <div className="shrink-0 text-xs font-medium">
                     {shift.status === 'open' || !shift.assignedUid ? (
-                      <span className="text-slate-500">Open (Blank)</span>
+                      <span className="text-slate-500">{t('status_open')}</span>
                     ) : shift.status === 'conflict' || shift.candidateUids.length > 1 ? (
                       <span className="inline-flex items-center gap-1 text-amber-700">
                         <Scale className="w-3.5 h-3.5" />
-                        Overlap ({shift.candidateUids.length})
+                        {t('web_overlap_count_short', { count: shift.candidateUids.length })}
                       </span>
                     ) : shift.status === 'pending_change' ? (
                       <span className="inline-flex items-center gap-1 text-amber-700">
                         <AlertCircle className="w-3.5 h-3.5" />
-                        Change Pending
+                        {t('status_pending_change')}
                       </span>
                     ) : shift.status === 'completed' ? (
                       <span className="inline-flex items-center gap-1 text-emerald-700">
                         <CheckCircle2 className="w-3.5 h-3.5" />
-                        Completed
+                        {t('status_completed')}
                       </span>
                     ) : (
-                      <span className="text-slate-600">Scheduled</span>
+                      <span className="text-slate-600">{t('status_scheduled')}</span>
                     )}
                   </div>
                 </div>
@@ -238,19 +244,19 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <Bell className="w-4 h-4 text-slate-500" />
-                <h2 className="text-sm font-semibold text-slate-900">Recent Status Updates</h2>
+                <h2 className="text-sm font-semibold text-slate-900">{t('section_recent_status_updates')}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('notifications')}
                 className="text-xs font-medium text-blue-700 hover:underline cursor-pointer"
               >
-                View all
+                {t('web_view_all')}
               </button>
             </div>
             {notifications.filter((n) => n.recipientUid === profile.uid).length === 0 ? (
               <div className="p-6 text-xs text-slate-500 text-center">
-                Status updates from shift approvals, denials, and fairness rebalancing will appear here.
+                {t('web_status_updates_empty')}
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
@@ -262,7 +268,7 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                       <div className="flex items-center justify-between gap-2">
                         <span className="text-xs font-semibold text-slate-900">{n.title}</span>
                         <span className="text-[11px] text-slate-500">
-                          {n.isRead ? 'Read' : 'New'}
+                          {n.isRead ? t('web_notif_read') : t('web_notif_new')}
                         </span>
                       </div>
                       <p className="text-xs text-slate-600 leading-relaxed">{n.message}</p>
@@ -276,19 +282,19 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
             <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <ClipboardList className="w-4 h-4 text-slate-500" />
-                <h2 className="text-sm font-semibold text-slate-900">Latest Shift Reports</h2>
+                <h2 className="text-sm font-semibold text-slate-900">{t('section_latest_shift_reports')}</h2>
               </div>
               <button
                 type="button"
                 onClick={() => onNavigate('reports')}
                 className="text-xs font-medium text-blue-700 hover:underline cursor-pointer"
               >
-                All reports
+                {t('web_all_reports')}
               </button>
             </div>
             {shiftReports.length === 0 ? (
               <div className="p-6 text-xs text-slate-500 text-center">
-                No shift reports logged yet.
+                {t('empty_no_reports_title')}
               </div>
             ) : (
               <div className="divide-y divide-slate-100">
@@ -312,10 +318,10 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
                       }`}
                     >
                       {rep.status === 'verified'
-                        ? 'Verified'
+                        ? t('report_status_verified')
                         : rep.status === 'flagged'
-                        ? 'Flagged'
-                        : 'Submitted'}
+                        ? t('report_status_flagged')
+                        : t('report_status_submitted')}
                     </span>
                   </div>
                 ))}

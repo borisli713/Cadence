@@ -5,8 +5,8 @@ import {
   formatIsoDateLocal,
   getMondayOfWeek,
   getWeekDates,
-  parseIsoDateLocal,
 } from '../utils/calendarExport';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface WeeklySummaryCardProps {
   profile: UserProfile;
@@ -83,17 +83,19 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
   staffDirectory,
   onNavigateToSchedule,
 }) => {
+  const { t, formatDate } = useLanguage();
+
   const summary = useMemo(() => {
     const todayIso = formatIsoDateLocal(new Date());
     const mondayIso = getMondayOfWeek(todayIso);
     const weekDates = getWeekDates(mondayIso);
     const sundayIso = weekDates[weekDates.length - 1];
 
-    const startLabel = parseIsoDateLocal(mondayIso).toLocaleDateString('en-US', {
+    const startLabel = formatDate(mondayIso, {
       month: 'short',
       day: 'numeric',
     });
-    const endLabel = parseIsoDateLocal(sundayIso).toLocaleDateString('en-US', {
+    const endLabel = formatDate(sundayIso, {
       month: 'short',
       day: 'numeric',
     });
@@ -167,7 +169,7 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
       myTarget,
       teamTarget,
     };
-  }, [shifts, staffDirectory, profile.uid, profile.weeklyHoursTarget]);
+  }, [shifts, staffDirectory, profile.uid, profile.weeklyHoursTarget, formatDate]);
 
   const myCombinedHours = summary.myCompletedHours + summary.myUpcomingHours;
   const myPct = Math.round((myCombinedHours / summary.myTarget) * 100);
@@ -176,7 +178,7 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
 
   return (
     <section
-      aria-label="Weekly Summary"
+      aria-label={t('web_weekly_summary_title')}
       className="bg-white border border-slate-200 rounded-xl p-5 space-y-5"
     >
       {/* Header */}
@@ -184,7 +186,7 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
         <div className="space-y-0.5">
           <div className="flex items-center gap-2">
             <CalendarDays className="w-4 h-4 text-slate-500" />
-            <h2 className="text-sm font-semibold text-slate-900">Weekly Summary</h2>
+            <h2 className="text-sm font-semibold text-slate-900">{t('web_weekly_summary_title')}</h2>
             <span aria-hidden="true" className="text-slate-300">
               ·
             </span>
@@ -193,7 +195,7 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
             </span>
           </div>
           <p className="text-xs text-slate-500">
-            Current week upcoming shift counts, scheduled hours, and weekly target progress.
+            {t('web_weekly_summary_subtitle')}
           </p>
         </div>
 
@@ -202,7 +204,7 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
           onClick={onNavigateToSchedule}
           className="inline-flex items-center gap-1 text-xs font-medium text-blue-700 hover:underline whitespace-nowrap shrink-0 cursor-pointer"
         >
-          Open weekly schedule
+          {t('web_open_weekly_schedule')}
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
@@ -210,43 +212,42 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
       {/* Top Inline Metrics Strip (hairline divided, no nested cards) */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 py-3.5 border-y border-slate-100">
         <div className="space-y-0.5">
-          <div className="text-xs text-slate-500">Upcoming Shifts (Week)</div>
+          <div className="text-xs text-slate-500">{t('web_upcoming_shifts_week')}</div>
           <div className="text-lg font-semibold font-mono tabular-nums text-slate-900">
             {summary.upcomingTeamCount}
           </div>
           <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-            {summary.myUpcomingCount} assigned to you
+            {t('web_assigned_to_you', { count: summary.myUpcomingCount })}
           </div>
         </div>
 
         <div className="space-y-0.5">
-          <div className="text-xs text-slate-500">Upcoming Hours (Week)</div>
+          <div className="text-xs text-slate-500">{t('web_upcoming_hours_week')}</div>
           <div className="text-lg font-semibold font-mono tabular-nums text-slate-900">
             {summary.upcomingTeamHours.toFixed(1)}h
           </div>
           <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-            {summary.myUpcomingHours.toFixed(1)}h assigned to you
+            {t('web_hours_assigned_to_you', { hours: summary.myUpcomingHours.toFixed(1) })}
           </div>
         </div>
 
         <div className="space-y-0.5">
-          <div className="text-xs text-slate-500">Completed This Week</div>
+          <div className="text-xs text-slate-500">{t('web_completed_this_week')}</div>
           <div className="text-lg font-semibold font-mono tabular-nums text-slate-900">
             {summary.completedTeamHours.toFixed(1)}h
           </div>
           <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-            {summary.completedTeamCount} completed{' '}
-            {summary.completedTeamCount === 1 ? 'shift' : 'shifts'}
+            {t('web_completed_shifts_count', { count: summary.completedTeamCount })}
           </div>
         </div>
 
         <div className="space-y-0.5">
-          <div className="text-xs text-slate-500">Open / Blank Slots</div>
+          <div className="text-xs text-slate-500">{t('web_open_blank_slots')}</div>
           <div className="text-lg font-semibold font-mono tabular-nums text-slate-900">
             {summary.openUpcomingCount}
           </div>
           <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-            {summary.openUpcomingHours.toFixed(1)}h awaiting submission
+            {t('web_awaiting_submission', { hours: summary.openUpcomingHours.toFixed(1) })}
           </div>
         </div>
       </div>
@@ -255,49 +256,65 @@ export const WeeklySummaryCard: React.FC<WeeklySummaryCardProps> = ({
       {summary.totalWeekShifts === 0 ? (
         <div className="py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 text-xs text-slate-500">
           <span>
-            No shifts are scheduled yet for the current week ({summary.rangeLabel}).
+            {t('web_no_shifts_current_week', { range: summary.rangeLabel })}
           </span>
           <button
             type="button"
             onClick={onNavigateToSchedule}
             className="px-3.5 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 whitespace-nowrap shrink-0 cursor-pointer"
           >
-            Schedule Current Week
+            {t('web_schedule_current_week')}
           </button>
         </div>
       ) : (
         <div className="space-y-4">
           <WeeklyProgressBar
-            label="My Weekly Hours Progress"
-            summaryText={`${myCombinedHours.toFixed(1)}h / ${summary.myTarget.toFixed(0)}h target (${myPct}%)`}
+            label={t('web_my_weekly_hours_progress')}
+            summaryText={t('web_progress_target_pct', {
+              combined: myCombinedHours.toFixed(1),
+              target: summary.myTarget.toFixed(0),
+              pct: myPct,
+            })}
             completedValue={summary.myCompletedHours}
             upcomingValue={summary.myUpcomingHours}
             targetValue={summary.myTarget}
-            footnote={`${summary.myCompletedHours.toFixed(1)}h completed · ${summary.myUpcomingHours.toFixed(1)}h upcoming (${summary.myUpcomingCount} ${summary.myUpcomingCount === 1 ? 'shift' : 'shifts'})`}
+            footnote={t('web_progress_footnote', {
+              completed: summary.myCompletedHours.toFixed(1),
+              upcoming: summary.myUpcomingHours.toFixed(1),
+              count: summary.myUpcomingCount,
+            })}
           />
 
           <WeeklyProgressBar
-            label="Team Weekly Capacity Progress"
-            summaryText={`${teamCombinedHours.toFixed(1)}h / ${summary.teamTarget.toFixed(0)}h team target (${teamPct}%)`}
+            label={t('web_team_weekly_capacity_progress')}
+            summaryText={t('web_progress_team_target_pct', {
+              combined: teamCombinedHours.toFixed(1),
+              target: summary.teamTarget.toFixed(0),
+              pct: teamPct,
+            })}
             completedValue={summary.completedTeamHours}
             upcomingValue={summary.upcomingTeamHours}
             targetValue={summary.teamTarget}
-            footnote={`${summary.completedTeamHours.toFixed(1)}h completed · ${summary.upcomingTeamHours.toFixed(1)}h upcoming (${summary.upcomingTeamCount} ${summary.upcomingTeamCount === 1 ? 'shift' : 'shifts'})`}
+            footnote={t('web_progress_footnote', {
+              completed: summary.completedTeamHours.toFixed(1),
+              upcoming: summary.upcomingTeamHours.toFixed(1),
+              count: summary.upcomingTeamCount,
+            })}
           />
 
           {/* Compact Bar Key */}
           <div className="flex flex-wrap items-center gap-4 pt-1 text-[11px] text-slate-500">
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-slate-900 inline-block" />
-              Completed this week
+              {t('web_legend_completed_week')}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-blue-700 inline-block" />
-              Upcoming scheduled
+              {t('web_legend_upcoming_scheduled')}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <span className="w-2.5 h-2.5 rounded-sm bg-slate-200 inline-block" />
-              Remaining weekly target
+              {t('web_legend_remaining_target')}
             </span>
           </div>
         </div>

@@ -3,6 +3,7 @@ import { Check, Flag, Plus, X } from 'lucide-react';
 import { Shift, ShiftReport, StaffDirectoryEntry, UserProfile } from '../types';
 import { computeDurationHours } from '../utils/fairness';
 import { submitShiftReportRecord, verifyOrFlagShiftReport } from '../services/firestoreService';
+import { useLanguage } from '../i18n/LanguageContext';
 
 interface ShiftReportsViewProps {
   profile: UserProfile;
@@ -23,6 +24,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
   onCloseInitialModal,
   onNotifyBanner,
 }) => {
+  const { t } = useLanguage();
   const isManager = profile.role === 'manager';
   const [filter, setFilter] = useState<'all' | 'submitted' | 'verified' | 'flagged'>('all');
   const [showCreate, setShowCreate] = useState(showModalInitially);
@@ -94,7 +96,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
       setHandoffNotes('');
       setSelectedShiftId('');
       closeModal();
-      onNotifyBanner('Shift report submitted for verification.');
+      onNotifyBanner(t('vm_banner_report_submitted'));
     } finally {
       setBusy(false);
     }
@@ -107,8 +109,11 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
       await verifyOrFlagShiftReport(report, decision, profile, staffDirectory);
       onNotifyBanner(
         decision === 'verified'
-          ? `Verified ${report.workedHours.toFixed(2)}h for ${report.staffName} and sent push notification.`
-          : `Flagged shift report from ${report.staffName} and notified staff.`
+          ? t('vm_banner_report_verified', [
+              report.staffName,
+              report.workedHours.toFixed(2),
+            ])
+          : t('vm_banner_report_flagged', [report.staffName])
       );
     } finally {
       setBusy(false);
@@ -120,10 +125,10 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
-            Shift Reports
+            {t('shift_reports_title')}
           </h1>
           <p className="text-sm text-slate-500 mt-1">
-            Log completed shift hours, break deductions, and operational handoff notes.
+            {t('shift_reports_subtitle')}
           </p>
         </div>
         <button
@@ -132,7 +137,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
           className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
-          Submit Shift Report
+          {t('btn_log_report_short')}
         </button>
       </div>
 
@@ -140,18 +145,24 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
       <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
         {(
           [
-            { key: 'all', label: `All (${shiftReports.length})` },
+            { key: 'all', label: t('web_all_count', { count: shiftReports.length }) },
             {
               key: 'submitted',
-              label: `Pending Verification (${shiftReports.filter((r) => r.status === 'submitted').length})`,
+              label: t('web_pending_verification_count', {
+                count: shiftReports.filter((r) => r.status === 'submitted').length,
+              }),
             },
             {
               key: 'verified',
-              label: `Verified (${shiftReports.filter((r) => r.status === 'verified').length})`,
+              label: t('web_verified_count', {
+                count: shiftReports.filter((r) => r.status === 'verified').length,
+              }),
             },
             {
               key: 'flagged',
-              label: `Flagged (${shiftReports.filter((r) => r.status === 'flagged').length})`,
+              label: t('web_flagged_count', {
+                count: shiftReports.filter((r) => r.status === 'flagged').length,
+              }),
             },
           ] as const
         ).map((tab) => (
@@ -176,20 +187,20 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
           <table className="w-full text-left border-collapse">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
-                <th className="py-3 px-4">Shift &amp; Staff</th>
-                <th className="py-3 px-4">Date &amp; Actual Window</th>
-                <th className="py-3 px-4 text-right">Break</th>
-                <th className="py-3 px-4 text-right">Net Hours</th>
-                <th className="py-3 px-4">Handoff Notes</th>
-                <th className="py-3 px-4">Status</th>
-                {isManager && <th className="py-3 px-4 text-right">Review</th>}
+                <th className="py-3 px-4">{t('web_col_shift_staff')}</th>
+                <th className="py-3 px-4">{t('web_col_date_actual')}</th>
+                <th className="py-3 px-4 text-right">{t('web_col_break')}</th>
+                <th className="py-3 px-4 text-right">{t('web_col_net_hours')}</th>
+                <th className="py-3 px-4">{t('web_col_handoff')}</th>
+                <th className="py-3 px-4">{t('web_col_status')}</th>
+                {isManager && <th className="py-3 px-4 text-right">{t('web_col_review')}</th>}
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-sm">
               {filteredReports.length === 0 ? (
                 <tr>
                   <td colSpan={isManager ? 7 : 6} className="py-10 text-center text-sm text-slate-500">
-                    No shift reports logged yet. Click &ldquo;Submit Shift Report&rdquo; to record completed hours.
+                    {t('web_reports_empty')}
                   </td>
                 </tr>
               ) : (
@@ -211,15 +222,15 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                       {rep.workedHours.toFixed(2)}h
                     </td>
                     <td className="py-3 px-4 text-xs text-slate-600 max-w-xs truncate" title={rep.handoffNotes}>
-                      {rep.handoffNotes || 'No handoff notes'}
+                      {rep.handoffNotes || t('web_no_handoff_notes')}
                     </td>
                     <td className="py-3 px-4 text-xs font-medium whitespace-nowrap">
                       {rep.status === 'verified' ? (
-                        <span className="text-emerald-700">Verified</span>
+                        <span className="text-emerald-700">{t('report_status_verified')}</span>
                       ) : rep.status === 'flagged' ? (
-                        <span className="text-red-700">Flagged</span>
+                        <span className="text-red-700">{t('report_status_flagged')}</span>
                       ) : (
-                        <span className="text-amber-700">Pending Review</span>
+                        <span className="text-amber-700">{t('web_pending_review')}</span>
                       )}
                     </td>
                     {isManager && (
@@ -233,7 +244,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-white bg-emerald-700 rounded-md hover:bg-emerald-800 disabled:opacity-50 cursor-pointer"
                             >
                               <Check className="w-3.5 h-3.5" />
-                              Verify
+                              {t('web_verify')}
                             </button>
                             <button
                               type="button"
@@ -242,11 +253,11 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                               className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-red-700 bg-white border border-red-200 rounded-md hover:bg-red-50 disabled:opacity-50 cursor-pointer"
                             >
                               <Flag className="w-3.5 h-3.5" />
-                              Flag
+                              {t('btn_flag')}
                             </button>
                           </div>
                         ) : (
-                          <span className="text-xs text-slate-400">Reviewed</span>
+                          <span className="text-xs text-slate-400">{t('web_reviewed')}</span>
                         )}
                       </td>
                     )}
@@ -263,12 +274,12 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
         <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">Submit Shift Report</h2>
+              <h2 className="text-base font-semibold text-slate-900">{t('dialog_log_report')}</h2>
               <button
                 type="button"
                 onClick={closeModal}
                 className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
-                aria-label="Close modal"
+                aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -278,14 +289,14 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
               {myOpenShifts.length > 0 && (
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-700">
-                    Link to Scheduled Shift (optional)
+                    {t('link_scheduled_shift_optional')}
                   </label>
                   <select
                     value={selectedShiftId}
                     onChange={(e) => handleSelectShift(e.target.value)}
                     className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
                   >
-                    <option value="">Ad-hoc / Unlinked Shift</option>
+                    <option value="">{t('custom_unlinked_shift')}</option>
                     {myOpenShifts.map((s) => (
                       <option key={s.id} value={s.id}>
                         {s.title} ({s.date} {s.startTime}–{s.endTime})
@@ -297,19 +308,19 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">Shift Title</label>
+                  <label className="block text-xs font-medium text-slate-700">{t('shift_title_label')}</label>
                   <input
                     type="text"
                     required
                     maxLength={120}
                     value={shiftTitle}
                     onChange={(e) => setShiftTitle(e.target.value)}
-                    placeholder="Evening Floor Coverage"
+                    placeholder={t('default_shift_morning')}
                     className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">Department</label>
+                  <label className="block text-xs font-medium text-slate-700">{t('department_label')}</label>
                   <input
                     type="text"
                     required
@@ -323,7 +334,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
 
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
                 <div className="space-y-1 col-span-2 sm:col-span-1">
-                  <label className="block text-xs font-medium text-slate-700">Date</label>
+                  <label className="block text-xs font-medium text-slate-700">{t('date_label')}</label>
                   <input
                     type="date"
                     required
@@ -333,7 +344,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">Clock In</label>
+                  <label className="block text-xs font-medium text-slate-700">{t('clock_in_hhmm')}</label>
                   <input
                     type="time"
                     required
@@ -343,7 +354,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">Clock Out</label>
+                  <label className="block text-xs font-medium text-slate-700">{t('clock_out_hhmm')}</label>
                   <input
                     type="time"
                     required
@@ -353,7 +364,7 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">Break (min)</label>
+                  <label className="block text-xs font-medium text-slate-700">{t('break_minutes_range')}</label>
                   <input
                     type="number"
                     min={0}
@@ -366,22 +377,22 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
               </div>
 
               <div className="px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg flex items-center justify-between text-xs">
-                <span className="text-slate-600">Calculated Net Worked Hours</span>
+                <span className="text-slate-600">{t('web_calc_net_hours')}</span>
                 <span className="font-mono tabular-nums font-semibold text-slate-900">
-                  {previewWorkedHours.toFixed(2)} hours
+                  {previewWorkedHours.toFixed(2)} {t('web_unit_hours')}
                 </span>
               </div>
 
               <div className="space-y-1">
                 <label className="block text-xs font-medium text-slate-700">
-                  Handoff &amp; Incident Notes
+                  {t('web_handoff_incident_notes')}
                 </label>
                 <textarea
                   rows={3}
                   maxLength={600}
                   value={handoffNotes}
                   onChange={(e) => setHandoffNotes(e.target.value)}
-                  placeholder="Summarize tasks completed, open tickets, or equipment status for the next shift..."
+                  placeholder={t('web_handoff_placeholder')}
                   className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
                 />
               </div>
@@ -392,14 +403,14 @@ export const ShiftReportsView: React.FC<ShiftReportsViewProps> = ({
                   onClick={closeModal}
                   className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
                   className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
                 >
-                  {busy ? 'Submitting...' : 'Submit Report'}
+                  {busy ? t('web_submitting') : t('submit_report')}
                 </button>
               </div>
             </form>

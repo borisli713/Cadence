@@ -47,6 +47,8 @@ import { TimeOffRequestsView } from './components/TimeOffRequestsView';
 import { ShiftHistoryView } from './components/ShiftHistoryView';
 import { MyScheduleView } from './components/MyScheduleView';
 import { PlatformLinksBar } from './components/PlatformLinksBar';
+import { LanguageSelector } from './components/LanguageSelector';
+import { LanguageProvider, useLanguage } from './i18n/LanguageContext';
 import { formatIsoDateLocal } from './utils/calendarExport';
 import { getTimestampMillis } from './utils/timestamps';
 
@@ -61,19 +63,22 @@ type NavTab =
   | 'notifications'
   | 'team';
 
-const TAB_LABELS: Record<NavTab, string> = {
-  overview: 'Overview',
-  my_schedule: 'My Schedule',
-  schedule: 'Schedule & Fairness',
-  reports: 'Shift Reports',
-  approvals: 'Approvals',
-  timeoff: 'Time Off Requests',
-  history: 'Shift History',
-  notifications: 'Notifications',
-  team: 'Team & Hours',
-};
-
 function WorkspaceApp() {
+  const { t } = useLanguage();
+  const tabLabels: Record<NavTab, string> = useMemo(
+    () => ({
+      overview: t('nav_overview'),
+      my_schedule: t('nav_my_schedule'),
+      schedule: t('nav_schedule'),
+      reports: t('nav_reports'),
+      approvals: t('nav_approvals'),
+      timeoff: t('cd_time_off_requests'),
+      history: t('nav_history'),
+      notifications: t('cd_notifications'),
+      team: t('nav_team'),
+    }),
+    [t]
+  );
   const [authReady, setAuthReady] = useState(false);
   const [firebaseUser, setFirebaseUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<UserProfile | null>(null);
@@ -361,9 +366,9 @@ function WorkspaceApp() {
     const status = await requestBrowserPushPermission();
     setPushPermission(status);
     if (status === 'granted') {
-      showBanner('Browser push notifications enabled.');
+      showBanner(t('web_push_enabled_banner'));
     } else if (status === 'denied') {
-      showBanner('Browser notifications are blocked; in-app alerts remain active.');
+      showBanner(t('web_push_blocked_banner'));
     }
   };
 
@@ -390,7 +395,7 @@ function WorkspaceApp() {
           : prev
       );
       setShowProfileModal(false);
-      showBanner('Profile preferences saved.');
+      showBanner(t('vm_banner_prefs_saved'));
     } finally {
       setSavingProfile(false);
     }
@@ -427,7 +432,7 @@ function WorkspaceApp() {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center p-6">
         <div className="bg-white border border-slate-200 rounded-xl px-6 py-4 text-sm text-slate-600">
-          Loading workspace...
+          {t('web_loading_workspace')}
         </div>
       </div>
     );
@@ -443,35 +448,35 @@ function WorkspaceApp() {
   }
 
   const navItems: { key: NavTab; label: string; icon: React.ReactNode; badge?: number }[] = [
-    { key: 'overview', label: 'Overview', icon: <LayoutDashboard className="w-4 h-4" /> },
+    { key: 'overview', label: tabLabels.overview, icon: <LayoutDashboard className="w-4 h-4" /> },
     {
       key: 'my_schedule',
-      label: 'My Schedule',
+      label: tabLabels.my_schedule,
       icon: <CalendarCheck2 className="w-4 h-4" />,
       badge: myUpcomingAssignedCount > 0 ? myUpcomingAssignedCount : undefined,
     },
-    { key: 'schedule', label: 'Schedule & Fairness', icon: <CalendarClock className="w-4 h-4" /> },
-    { key: 'reports', label: 'Shift Reports', icon: <ClipboardList className="w-4 h-4" /> },
+    { key: 'schedule', label: tabLabels.schedule, icon: <CalendarClock className="w-4 h-4" /> },
+    { key: 'reports', label: tabLabels.reports, icon: <ClipboardList className="w-4 h-4" /> },
     {
       key: 'approvals',
-      label: 'Approvals',
+      label: tabLabels.approvals,
       icon: <CheckCheck className="w-4 h-4" />,
       badge: pendingApprovalsCount > 0 ? pendingApprovalsCount : undefined,
     },
     {
       key: 'timeoff',
-      label: 'Time Off Requests',
+      label: tabLabels.timeoff,
       icon: <CalendarOff className="w-4 h-4" />,
       badge: pendingTimeOffCount > 0 ? pendingTimeOffCount : undefined,
     },
-    { key: 'history', label: 'Shift History', icon: <History className="w-4 h-4" /> },
+    { key: 'history', label: tabLabels.history, icon: <History className="w-4 h-4" /> },
     {
       key: 'notifications',
-      label: 'Notifications',
+      label: tabLabels.notifications,
       icon: <Bell className="w-4 h-4" />,
       badge: unreadNotifCount > 0 ? unreadNotifCount : undefined,
     },
-    { key: 'team', label: 'Team & Hours', icon: <Users className="w-4 h-4" /> },
+    { key: 'team', label: tabLabels.team, icon: <Users className="w-4 h-4" /> },
   ];
 
   return (
@@ -492,13 +497,13 @@ function WorkspaceApp() {
               }}
               className="text-lg font-bold tracking-tight text-slate-900 whitespace-nowrap cursor-pointer"
             >
-              Cadence
+              {t('app_name')}
             </button>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
               className="lg:hidden p-1.5 text-slate-500 hover:text-slate-900"
-              aria-label="Close navigation"
+              aria-label={t('web_nav_close')}
             >
               <X className="w-4 h-4" />
             </button>
@@ -548,14 +553,15 @@ function WorkspaceApp() {
                 {profile.displayName}
               </div>
               <div className="text-xs text-slate-500 truncate">
-                {profile.role === 'manager' ? 'Manager' : 'Staff'} · Verified
+                {profile.role === 'manager' ? t('role_manager') : t('role_staff')} ·{' '}
+                {t('web_verified_badge')}
               </div>
             </div>
             <button
               type="button"
               onClick={() => setShowProfileModal(true)}
               className="p-1.5 text-slate-500 hover:text-slate-900 rounded-md hover:bg-slate-100 cursor-pointer"
-              aria-label="Profile settings"
+              aria-label={t('profile_settings')}
             >
               <Settings className="w-4 h-4" />
             </button>
@@ -567,7 +573,7 @@ function WorkspaceApp() {
             className="w-full inline-flex items-center justify-center gap-2 px-3 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors cursor-pointer"
           >
             <LogOut className="w-3.5 h-3.5" />
-            Sign Out
+            {t('sign_out')}
           </button>
         </div>
       </aside>
@@ -583,30 +589,31 @@ function WorkspaceApp() {
       {/* Main Content Area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Top Bar Contract */}
-        <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-8">
+        <header className="bg-white border-b border-slate-200 px-6 py-3.5 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               className="lg:hidden p-1.5 text-slate-600 hover:text-slate-900"
-              aria-label="Open navigation"
+              aria-label={t('web_nav_open')}
             >
               <Menu className="w-5 h-5" />
             </button>
             <div className="text-sm font-medium text-slate-500 truncate">
-              Cadence <span aria-hidden="true">/</span>{' '}
-              <span className="text-slate-900">{TAB_LABELS[activeTab]}</span>
+              {t('app_name')} <span aria-hidden="true">/</span>{' '}
+              <span className="text-slate-900">{tabLabels[activeTab]}</span>
             </div>
           </div>
 
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 shrink-0">
+            <LanguageSelector />
             <button
               type="button"
               onClick={() => setActiveTab('notifications')}
               className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Bell className="w-3.5 h-3.5" />
-              <span>Alerts</span>
+              <span>{t('web_alerts_button')}</span>
               {unreadNotifCount > 0 && (
                 <span className="font-mono tabular-nums text-blue-700 font-semibold">
                   {unreadNotifCount}
@@ -624,7 +631,7 @@ function WorkspaceApp() {
               type="button"
               onClick={() => setBannerMessage(null)}
               className="text-slate-300 hover:text-white cursor-pointer"
-              aria-label="Dismiss message"
+              aria-label={t('web_dismiss_message')}
             >
               <X className="w-3.5 h-3.5" />
             </button>
@@ -745,11 +752,14 @@ function WorkspaceApp() {
         <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
           <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">Account Preferences</h2>
+              <h2 className="text-base font-semibold text-slate-900">
+                {t('web_account_preferences')}
+              </h2>
               <button
                 type="button"
                 onClick={() => setShowProfileModal(false)}
                 className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                aria-label={t('close')}
               >
                 <X className="w-4 h-4" />
               </button>
@@ -757,7 +767,9 @@ function WorkspaceApp() {
 
             <form onSubmit={handleSaveProfile} className="space-y-4">
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">Display Name</label>
+                <label className="block text-xs font-medium text-slate-700">
+                  {t('display_name_label')}
+                </label>
                 <input
                   type="text"
                   required
@@ -770,7 +782,9 @@ function WorkspaceApp() {
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">Department</label>
+                  <label className="block text-xs font-medium text-slate-700">
+                    {t('department_label')}
+                  </label>
                   <input
                     type="text"
                     required
@@ -782,7 +796,7 @@ function WorkspaceApp() {
                 </div>
                 <div className="space-y-1">
                   <label className="block text-xs font-medium text-slate-700">
-                    Weekly Target (h)
+                    {t('web_weekly_target_h')}
                   </label>
                   <input
                     type="number"
@@ -795,6 +809,8 @@ function WorkspaceApp() {
                 </div>
               </div>
 
+              <LanguageSelector variant="full" />
+
               <label className="flex items-center gap-2.5 text-xs text-slate-700 cursor-pointer">
                 <input
                   type="checkbox"
@@ -802,7 +818,7 @@ function WorkspaceApp() {
                   onChange={(e) => setEditPushEnabled(e.target.checked)}
                   className="rounded border-slate-300 text-blue-700"
                 />
-                <span>Receive real-time shift status push notifications</span>
+                <span>{t('web_receive_push_label')}</span>
               </label>
 
               <div className="pt-2 flex justify-end gap-2">
@@ -811,14 +827,14 @@ function WorkspaceApp() {
                   onClick={() => setShowProfileModal(false)}
                   className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
                 >
-                  Cancel
+                  {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={savingProfile}
                   className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
                 >
-                  {savingProfile ? 'Saving...' : 'Save Changes'}
+                  {savingProfile ? t('web_saving') : t('save')}
                 </button>
               </div>
             </form>
@@ -831,8 +847,10 @@ function WorkspaceApp() {
 
 export default function App() {
   return (
-    <ErrorBoundary>
-      <WorkspaceApp />
-    </ErrorBoundary>
+    <LanguageProvider>
+      <ErrorBoundary>
+        <WorkspaceApp />
+      </ErrorBoundary>
+    </LanguageProvider>
   );
 }

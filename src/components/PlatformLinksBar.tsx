@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Smartphone } from 'lucide-react';
+import { ExternalLink, LifeBuoy, Smartphone } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface PlatformLinksBarProps {
@@ -71,6 +71,17 @@ export const PlatformLinksBar: React.FC<PlatformLinksBarProps> = ({
           <WindowsLogo className="w-3.5 h-3.5 shrink-0" />
           <span>{t('web_platform_windows')}</span>
           <ExternalLink className="w-3 h-3 text-slate-400 shrink-0" />
+        </a>
+
+        <a
+          href="https://support.ngnltet.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-blue-700 bg-blue-50/70 border border-blue-200 rounded-lg hover:bg-blue-100/70 transition-colors whitespace-nowrap shrink-0"
+        >
+          <LifeBuoy className="w-3.5 h-3.5 text-blue-700 shrink-0" />
+          <span>{t('web_support_button')}</span>
+          <ExternalLink className="w-3 h-3 text-blue-500 shrink-0" />
         </a>
 
         <a

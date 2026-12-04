@@ -40,6 +40,7 @@ export const EN_WEB_EXTRA = {
   web_welcome_greeting: 'Welcome to Cadence',
   web_welcome_preparing: 'Preparing schedule & team fairness workspace',
   web_welcome_ready: 'Ready',
+  web_support_button: 'Support',
 } as const;
 
 export type WebExtraKey = keyof typeof EN_WEB_EXTRA;
@@ -83,6 +84,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: '歡迎使用 Cadence',
     web_welcome_preparing: '正在準備班表與公平排班工作區',
     web_welcome_ready: '準備就緒',
+    web_support_button: '技術支援',
   },
 
   'zh-Hans': {
@@ -121,6 +123,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: '欢迎使用 Cadence',
     web_welcome_preparing: '正在准备排班与公平工时工作区',
     web_welcome_ready: '准备就绪',
+    web_support_button: '支持中心',
   },
 
   ja: {
@@ -160,6 +163,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Cadence へようこそ',
     web_welcome_preparing: 'シフト・公平性ワークスペースを準備中',
     web_welcome_ready: '準備完了',
+    web_support_button: 'サポート',
   },
 
   ko: {
@@ -200,6 +204,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Cadence에 오신 것을 환영합니다',
     web_welcome_preparing: '일정 및 공정 근무 워크스페이스 준비 중',
     web_welcome_ready: '준비 완료',
+    web_support_button: '고객 지원',
   },
 
   es: {
@@ -242,6 +247,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Bienvenido a Cadence',
     web_welcome_preparing: 'Preparando horario y espacio de equidad',
     web_welcome_ready: 'Listo',
+    web_support_button: 'Soporte',
   },
 
   de: {
@@ -284,6 +290,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Willkommen bei Cadence',
     web_welcome_preparing: 'Schichtplan & Fairness-Arbeitsbereich wird vorbereitet',
     web_welcome_ready: 'Bereit',
+    web_support_button: 'Support',
   },
 
   fr: {
@@ -326,6 +333,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Bienvenue sur Cadence',
     web_welcome_preparing: 'Préparation du planning et de l’espace d’équité',
     web_welcome_ready: 'Prêt',
+    web_support_button: 'Support',
   },
 
   pt: {
@@ -368,6 +376,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Bem-vindo ao Cadence',
     web_welcome_preparing: 'Preparando escala e espaço de equidade',
     web_welcome_ready: 'Pronto',
+    web_support_button: 'Suporte',
   },
 
   it: {
@@ -410,6 +419,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Benvenuto in Cadence',
     web_welcome_preparing: 'Preparazione turni ed equità operativa',
     web_welcome_ready: 'Pronto',
+    web_support_button: 'Supporto',
   },
 
   vi: {
@@ -449,6 +459,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Chào mừng đến với Cadence',
     web_welcome_preparing: 'Đang chuẩn bị lịch ca và không gian công bằng',
     web_welcome_ready: 'Sẵn sàng',
+    web_support_button: 'Hỗ trợ',
   },
 
   th: {
@@ -488,6 +499,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'ยินดีต้อนรับสู่ Cadence',
     web_welcome_preparing: 'กำลังเตรียมตารางกะและพื้นที่ทำงาน',
     web_welcome_ready: 'พร้อมใช้งาน',
+    web_support_button: 'ศูนย์ช่วยเหลือ',
   },
 
   id: {
@@ -530,5 +542,6 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_greeting: 'Selamat datang di Cadence',
     web_welcome_preparing: 'Menyiapkan jadwal & ruang kerja adil',
     web_welcome_ready: 'Siap',
+    web_support_button: 'Bantuan',
   },
 };

@@ -247,10 +247,10 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {t('web_history_title')}
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {isManager ? t('history_subtitle_manager') : t('history_subtitle_staff')}
           </p>
         </div>
@@ -258,7 +258,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
         <button
           type="button"
           onClick={handleExportCsv}
-          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Download className="w-3.5 h-3.5" />
           {t('web_export_history_csv')}
@@ -267,32 +267,32 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
 
       {/* Summary Strip */}
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5">
-          <div className="text-xs font-medium text-slate-500">{t('web_resolved_requests')}</div>
-          <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1.5">
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('web_resolved_requests')}</div>
+          <div className="text-2xl font-semibold font-mono tabular-nums text-slate-900 dark:text-slate-100">
             {counts.total}
           </div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-slate-500 dark:text-slate-400">
             {isManager ? t('web_across_all_team') : t('web_involving_your_shifts')}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5">
-          <div className="text-xs font-medium text-slate-500">{t('kpi_approved_requests')}</div>
-          <div className="text-2xl font-semibold font-mono tabular-nums text-emerald-700">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1.5">
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('kpi_approved_requests')}</div>
+          <div className="text-2xl font-semibold font-mono tabular-nums text-emerald-700 dark:text-emerald-400">
             {counts.approved}
           </div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-slate-500 dark:text-slate-400">
             {t('applied_to_schedule')}
           </div>
         </div>
 
-        <div className="bg-white border border-slate-200 rounded-xl p-5 space-y-1.5">
-          <div className="text-xs font-medium text-slate-500">{t('kpi_rejected_requests')}</div>
-          <div className="text-2xl font-semibold font-mono tabular-nums text-red-700">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-5 space-y-1.5">
+          <div className="text-xs font-medium text-slate-500 dark:text-slate-400">{t('kpi_rejected_requests')}</div>
+          <div className="text-2xl font-semibold font-mono tabular-nums text-red-700 dark:text-red-400">
             {counts.denied}
           </div>
-          <div className="text-xs text-slate-500">
+          <div className="text-xs text-slate-500 dark:text-slate-400">
             {t('declined_by_manager')}
           </div>
         </div>
@@ -301,7 +301,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
       {/* Toolbar: Decision Tabs, Type Tabs, Search */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
             {(
               [
                 { key: 'all', label: t('web_all_count', { count: counts.total }) },
@@ -318,8 +318,8 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                 onClick={() => setDecisionFilter(tab.key)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   decisionFilter === tab.key
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {tab.label}
@@ -327,7 +327,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
             ))}
           </div>
 
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
             {(
               [
                 { key: 'all', label: t('web_all_requests') },
@@ -341,8 +341,8 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                 onClick={() => setSourceFilter(tab.key)}
                 className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
                   sourceFilter === tab.key
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {tab.label}
@@ -356,22 +356,22 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t('search_history_label')}
-          className="w-full lg:w-72 px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full lg:w-72 px-3 py-1.5 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
         />
       </div>
 
       {/* Resolved Requests Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         {filteredItems.length === 0 ? (
           <div className="p-10 text-center space-y-3">
             <History className="w-6 h-6 text-slate-300 mx-auto" />
             <div className="space-y-1">
-              <p className="text-sm font-medium text-slate-700">
+              <p className="text-sm font-medium text-slate-700 dark:text-slate-300">
                 {allResolvedItems.length === 0
                   ? t('empty_history_none_title')
                   : t('empty_history_filtered_title')}
               </p>
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-slate-500 dark:text-slate-400">
                 {allResolvedItems.length === 0
                   ? t('empty_history_none_subtitle')
                   : t('empty_history_filtered_subtitle')}
@@ -381,7 +381,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
               <button
                 type="button"
                 onClick={resetFilters}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-800 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 {t('web_reset_filters')}
@@ -392,7 +392,7 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 text-xs font-medium text-slate-500 dark:text-slate-400">
                   <th className="py-3 px-4">{t('web_col_request_staff')}</th>
                   <th className="py-3 px-4">{t('web_col_schedule_window')}</th>
                   <th className="py-3 px-4">{t('web_col_decision')}</th>
@@ -401,34 +401,34 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                   <th className="py-3 px-4 text-right">{t('web_col_submitted_at')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                 {filteredItems.map((item) => (
-                  <tr key={item.key} className="hover:bg-slate-50/70 transition-colors">
+                  <tr key={item.key} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
                     <td className="py-3.5 px-4 align-top">
-                      <div className="font-medium text-slate-900">{item.title}</div>
-                      <div className="text-xs text-slate-500 mt-0.5">
+                      <div className="font-medium text-slate-900 dark:text-slate-100">{item.title}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         {item.kindLabel} · {item.staffName}
                         {item.department ? ` · ${item.department}` : ''}
                       </div>
                       {item.reason && (
-                        <div className="text-xs text-slate-600 mt-1 max-w-sm">
+                        <div className="text-xs text-slate-600 dark:text-slate-400 mt-1 max-w-sm">
                           {item.reason}
                         </div>
                       )}
                     </td>
 
-                    <td className="py-3.5 px-4 align-top font-mono tabular-nums text-xs text-slate-700 whitespace-nowrap">
+                    <td className="py-3.5 px-4 align-top font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
                       {item.scheduleSummary}
                     </td>
 
                     <td className="py-3.5 px-4 align-top whitespace-nowrap">
                       {item.decision === 'approved' ? (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 dark:text-emerald-400">
                           <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
                           <span>{t('approval_approved')}</span>
                         </span>
                       ) : (
-                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-medium text-red-700 dark:text-red-400">
                           <XCircle className="w-3.5 h-3.5 shrink-0" />
                           <span>{t('status_rejected')}</span>
                         </span>
@@ -436,23 +436,23 @@ export const ShiftHistoryView: React.FC<ShiftHistoryViewProps> = ({
                     </td>
 
                     <td className="py-3.5 px-4 align-top max-w-xs">
-                      <div className="text-xs font-medium text-slate-800">
+                      <div className="text-xs font-medium text-slate-800 dark:text-slate-200">
                         {item.reviewedByName}
                       </div>
-                      <div className="text-xs text-slate-500 mt-0.5">
+                      <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                         {item.reviewNote || t('web_no_review_note')}
                       </div>
                     </td>
 
                     <td
-                      className="py-3.5 px-4 align-top text-right font-mono tabular-nums text-xs text-slate-900 whitespace-nowrap"
+                      className="py-3.5 px-4 align-top text-right font-mono tabular-nums text-xs text-slate-900 dark:text-slate-100 whitespace-nowrap"
                       title={formatTimestampHuman(item.decidedAt, bcp47, t('web_awaiting_server_sync'))}
                     >
                       {formatDateTimeCompact(item.decidedAt, t('pending_timestamp'))}
                     </td>
 
                     <td
-                      className="py-3.5 px-4 align-top text-right font-mono tabular-nums text-xs text-slate-500 whitespace-nowrap"
+                      className="py-3.5 px-4 align-top text-right font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400 whitespace-nowrap"
                       title={formatTimestampHuman(item.submittedAt, bcp47, t('web_awaiting_server_sync'))}
                     >
                       {formatDateTimeCompact(item.submittedAt, t('pending_timestamp'))}

@@ -802,10 +802,10 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {t('web_schedule_title')}
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {t('web_schedule_subtitle')}
           </p>
         </div>
@@ -817,7 +817,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               setSubDates([formatIsoDateLocal(new Date())]);
               setShowSubmitShift(true);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-blue-700 bg-blue-50/70 border border-blue-200 rounded-lg hover:bg-blue-100/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-blue-700 dark:text-blue-400 bg-blue-50/70 dark:bg-blue-950/40 border border-blue-200 dark:border-blue-900 rounded-lg hover:bg-blue-100/70 dark:hover:bg-blue-900/50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Hand className="w-4 h-4" />
             {t('web_submit_shift')}
@@ -829,7 +829,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={() => handleOneClickGenerateWeek(templates)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <CalendarPlus className="w-4 h-4" />
                 {busy ? t('web_generating') : t('btn_generate_week')}
@@ -837,7 +837,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowWeekConfig(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 whitespace-nowrap shrink-0 cursor-pointer"
                 title={t('web_week_slots_tooltip')}
               >
                 <SlidersHorizontal className="w-4 h-4" />
@@ -851,7 +851,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               setSelectedCandidateUids(isManager ? [] : [profile.uid]);
               setShowNewShift(true);
             }}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-800 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-sm font-medium text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <Plus className="w-4 h-4" />
             {t('btn_add_shift')}
@@ -861,12 +861,12 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Sync Non-Overlapping Week to Firebase Banner (Web & Android Sync) */}
       {isManager && weekNeedsSync && (
-        <div className="bg-slate-50 border border-slate-300 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="bg-slate-50 dark:bg-slate-800/60 border border-slate-300 dark:border-slate-700 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="space-y-0.5">
-            <div className="text-xs font-semibold text-slate-900">
+            <div className="text-xs font-semibold text-slate-900 dark:text-slate-100">
               {t('web_legacy_sync_title')}
             </div>
-            <p className="text-xs text-slate-600">
+            <p className="text-xs text-slate-600 dark:text-slate-400">
               {t('web_legacy_sync_desc')}
             </p>
           </div>
@@ -874,7 +874,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
             type="button"
             disabled={busy}
             onClick={handleSyncNonOverlappingWeek}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white dark:text-slate-900 bg-slate-900 dark:bg-slate-100 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
           >
             <CheckCircle2 className="w-3.5 h-3.5" />
             {busy ? t('web_syncing') : t('web_sync_week_btn')}
@@ -884,16 +884,16 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Open Shifts with Matching Submissions Banner (Manager Action) */}
       {isManager && openAssignmentPlan.length > 0 && (
-        <div className="bg-blue-50/60 border border-blue-200 rounded-xl p-5 space-y-3">
+        <div className="bg-blue-50/60 dark:bg-blue-950/35 border border-blue-200 dark:border-blue-900 rounded-xl p-5 space-y-3">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-900">
-                <CheckCircle2 className="w-4 h-4 text-blue-700" />
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-blue-900 dark:text-blue-200">
+                <CheckCircle2 className="w-4 h-4 text-blue-700 dark:text-blue-400" />
                 <span>
                   {t('web_open_matches_title', { count: openAssignmentPlan.length })}
                 </span>
               </div>
-              <p className="text-xs text-blue-900/80 leading-relaxed">
+              <p className="text-xs text-blue-900/80 dark:text-blue-200/80 leading-relaxed">
                 {t('web_open_matches_desc')}
               </p>
             </div>
@@ -901,7 +901,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               type="button"
               disabled={busy}
               onClick={handleAssignOpenFromSubmissions}
-              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
             >
               <Scale className="w-4 h-4" />
               {busy ? t('web_assigning') : t('web_assign_open_btn')}
@@ -912,16 +912,16 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Fairness Arrangement Alert & Preview Panel */}
       {(fairnessPlan.length > 0 || overlapSummary.totalOverlappingShifts > 0) && (
-        <div className="bg-amber-50/70 border border-amber-200 rounded-xl p-5 space-y-4">
+        <div className="bg-amber-50/70 dark:bg-amber-950/35 border border-amber-200 dark:border-amber-900 rounded-xl p-5 space-y-4">
           <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
             <div className="space-y-1">
-              <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-800">
+              <div className="inline-flex items-center gap-2 text-xs font-semibold text-amber-800 dark:text-amber-300">
                 <AlertTriangle className="w-4 h-4" />
                 <span>
                   {t('web_overlaps_detected_title', { count: fairnessPlan.length })}
                 </span>
               </div>
-              <p className="text-xs text-amber-900/90 leading-relaxed">
+              <p className="text-xs text-amber-900/90 dark:text-amber-200/90 leading-relaxed">
                 {t('web_overlaps_detected_desc')}
               </p>
             </div>
@@ -930,28 +930,28 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={handleCommitFairness}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-slate-900 rounded-lg hover:bg-slate-800 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white dark:text-slate-900 bg-slate-900 dark:bg-slate-100 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 disabled:opacity-50 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
               >
                 <Scale className="w-4 h-4" />
                 {busy ? t('web_arranging') : t('web_arrange_overlaps_btn')}
               </button>
             ) : (
-              <span className="text-xs text-amber-800 font-medium">
+              <span className="text-xs text-amber-800 dark:text-amber-300 font-medium">
                 {t('web_manager_required_rebalance')}
               </span>
             )}
           </div>
 
-          <div className="bg-white border border-amber-200 rounded-lg divide-y divide-slate-100">
+          <div className="bg-white dark:bg-slate-900 border border-amber-200 dark:border-amber-900 rounded-lg divide-y divide-slate-100 dark:divide-slate-800">
             {fairnessPlan.map((item) => (
               <div key={item.shiftId} className="px-4 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 text-xs">
                 <div className="space-y-0.5">
-                  <div className="font-semibold text-slate-900">
+                  <div className="font-semibold text-slate-900 dark:text-slate-100">
                     {item.shiftTitle} · <span className="font-mono tabular-nums">{item.date} {item.timeWindow}</span>
                   </div>
-                  <div className="text-slate-600">{item.reason}</div>
+                  <div className="text-slate-600 dark:text-slate-400">{item.reason}</div>
                 </div>
-                <div className="shrink-0 font-medium text-emerald-700 inline-flex items-center gap-1">
+                <div className="shrink-0 font-medium text-emerald-700 dark:text-emerald-400 inline-flex items-center gap-1">
                   <CheckCircle2 className="w-3.5 h-3.5" />
                   <span>{item.selectedAssigneeName}</span>
                 </div>
@@ -963,13 +963,13 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Approved Time Off Notice for Selected Week */}
       {approvedTimeOffInWeek.length > 0 && (
-        <div className="bg-slate-100/80 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700 flex flex-wrap items-center gap-x-3 gap-y-1">
-          <span className="font-semibold text-slate-900">
+        <div className="bg-slate-100/80 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-xs text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-x-3 gap-y-1">
+          <span className="font-semibold text-slate-900 dark:text-slate-100">
             {t('web_approved_time_off_banner')}
           </span>
           {approvedTimeOffInWeek.map((req) => (
             <span key={req.id} className="font-mono tabular-nums">
-              <span className="font-sans font-medium text-slate-800">{req.staffName}</span>{' '}
+              <span className="font-sans font-medium text-slate-800 dark:text-slate-200">{req.staffName}</span>{' '}
               ({req.startDate === req.endDate ? req.startDate : `${req.startDate}–${req.endDate}`})
             </span>
           ))}
@@ -982,14 +982,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
       {/* View Mode & Search Toolbar */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
         <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+          <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
             <button
               type="button"
               onClick={() => setViewMode('calendar')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'calendar'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <Calendar className="w-3.5 h-3.5" />
@@ -1000,8 +1000,8 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               onClick={() => setViewMode('table')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'table'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <List className="w-3.5 h-3.5" />
@@ -1012,8 +1012,8 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               onClick={() => setViewMode('submissions')}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                 viewMode === 'submissions'
-                  ? 'bg-white text-slate-900 shadow-sm'
-                  : 'text-slate-600 hover:text-slate-900'
+                  ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                  : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
               }`}
             >
               <Hand className="w-3.5 h-3.5" />
@@ -1022,7 +1022,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
           </div>
 
           {viewMode !== 'submissions' && (
-            <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+            <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
               {(
                 [
                   { key: 'all', label: t('web_all_shifts') },
@@ -1038,8 +1038,8 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   onClick={() => setFilter(tab.key)}
                   className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
                     filter === tab.key
-                      ? 'bg-white text-slate-900 shadow-sm'
-                      : 'text-slate-600 hover:text-slate-900'
+                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                      : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                   }`}
                 >
                   {tab.label}
@@ -1054,7 +1054,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           placeholder={t('web_search_shifts_placeholder')}
-          className="w-full md:w-64 px-3 py-1.5 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+          className="w-full md:w-64 px-3 py-1.5 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
         />
       </div>
 
@@ -1091,20 +1091,20 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
           onNotifyBanner={onNotifyBanner}
         />
       ) : viewMode === 'submissions' ? (
-        <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-          <div className="px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-4">
+        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4">
             <div>
-              <h2 className="text-sm font-semibold text-slate-900">
+              <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                 {isManager ? t('web_team_submissions_title') : t('web_my_submissions_title')}
               </h2>
-              <p className="text-xs text-slate-500 mt-0.5">
+              <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                 {t('web_submissions_desc')}
               </p>
             </div>
             <button
               type="button"
               onClick={() => setShowSubmitShift(true)}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 whitespace-nowrap cursor-pointer"
             >
               <Hand className="w-3.5 h-3.5" />
               {t('web_new_submission')}
@@ -1113,7 +1113,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
+                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 text-xs font-medium text-slate-500 dark:text-slate-400">
                   <th className="py-3 px-4">{t('web_col_staff_member')}</th>
                   <th className="py-3 px-4">{t('web_col_date_window_short')}</th>
                   <th className="py-3 px-4">{t('web_col_dept_shift')}</th>
@@ -1121,7 +1121,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   <th className="py-3 px-4 text-right">{t('web_col_action')}</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-100 text-sm">
+              <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                 {activeSubmissions.filter((sub) => {
                   if (!search.trim()) return true;
                   const q = search.toLowerCase();
@@ -1133,7 +1133,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   );
                 }).length === 0 ? (
                   <tr>
-                    <td colSpan={5} className="py-10 text-center text-sm text-slate-500">
+                    <td colSpan={5} className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
                       {t('web_no_active_submissions')}
                     </td>
                   </tr>
@@ -1150,16 +1150,16 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                       );
                     })
                     .map((sub) => (
-                      <tr key={sub.id} className="hover:bg-slate-50/70 transition-colors">
-                        <td className="py-3 px-4 font-medium text-slate-900">{sub.staffName}</td>
-                        <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-700 whitespace-nowrap">
+                      <tr key={sub.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
+                        <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">{sub.staffName}</td>
+                        <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
                           {sub.date} · {sub.startTime}–{sub.endTime}
                         </td>
                         <td className="py-3 px-4">
-                          <div className="text-sm text-slate-900">{sub.shiftTitle || t('web_general_availability')}</div>
-                          <div className="text-xs text-slate-500">{sub.department}</div>
+                          <div className="text-sm text-slate-900 dark:text-slate-100">{sub.shiftTitle || t('web_general_availability')}</div>
+                          <div className="text-xs text-slate-500 dark:text-slate-400">{sub.department}</div>
                         </td>
-                        <td className="py-3 px-4 text-xs text-slate-600 max-w-xs truncate">
+                        <td className="py-3 px-4 text-xs text-slate-600 dark:text-slate-400 max-w-xs truncate">
                           {sub.notes || '—'}
                         </td>
                         <td className="py-3 px-4 text-right">
@@ -1167,7 +1167,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                             <button
                               type="button"
                               onClick={() => handleWithdrawSubmission(sub.id)}
-                              className="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer"
+                              className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                             >
                               {t('btn_withdraw_submission')}
                             </button>
@@ -1197,18 +1197,18 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 );
                 onNotifyBanner(t('web_banner_exported_ics', { count: filteredShifts.length }));
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
             >
               <Download className="w-3.5 h-3.5" />
               {t('web_export_filtered_ics')}
             </button>
           </div>
 
-          <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
+                  <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 text-xs font-medium text-slate-500 dark:text-slate-400">
                     <th className="py-3 px-4">{t('web_col_shift_dept')}</th>
                     <th className="py-3 px-4">{t('web_col_date_window_short')}</th>
                     <th className="py-3 px-4 text-right">{t('web_col_hours')}</th>
@@ -1217,10 +1217,10 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                     <th className="py-3 px-4 text-right">{t('web_col_actions')}</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-100 text-sm">
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
                   {filteredShifts.length === 0 ? (
                     <tr>
-                      <td colSpan={6} className="py-10 text-center text-sm text-slate-500">
+                      <td colSpan={6} className="py-10 text-center text-sm text-slate-500 dark:text-slate-400">
                         {t('web_no_shifts_match_filter')}
                       </td>
                     </tr>
@@ -1252,23 +1252,23 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                         : 0;
 
                       return (
-                        <tr key={shift.id} className="hover:bg-slate-50/70 transition-colors">
+                        <tr key={shift.id} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
                           <td className="py-3 px-4">
-                            <div className="font-medium text-slate-900">{shift.title}</div>
-                            <div className="text-xs text-slate-500">{shift.department}</div>
+                            <div className="font-medium text-slate-900 dark:text-slate-100">{shift.title}</div>
+                            <div className="text-xs text-slate-500 dark:text-slate-400">{shift.department}</div>
                           </td>
-                          <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-700 whitespace-nowrap">
+                          <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300 whitespace-nowrap">
                             {shift.date} · {shift.startTime}–{shift.endTime}
                           </td>
-                          <td className="py-3 px-4 font-mono tabular-nums text-xs text-right text-slate-900">
+                          <td className="py-3 px-4 font-mono tabular-nums text-xs text-right text-slate-900 dark:text-slate-100">
                             {shift.durationHours.toFixed(1)}h
                           </td>
                           <td className="py-3 px-4">
-                            <div className={`text-sm font-medium ${isOpen ? 'text-slate-400 italic' : 'text-slate-900'}`}>
+                            <div className={`text-sm font-medium ${isOpen ? 'text-slate-400 dark:text-slate-500 italic' : 'text-slate-900 dark:text-slate-100'}`}>
                               {shift.assignedName || t('web_unassigned_blank')}
                             </div>
                             {metric && (
-                              <div className="text-[11px] text-slate-500 font-mono tabular-nums">
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                                 {t('web_load_pair', {
                                   used: metric.effectiveTotalHours.toFixed(1),
                                   target: metric.weeklyHoursTarget,
@@ -1280,26 +1280,26 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                             <div className="text-xs font-medium">
                               {isOpen ? (
                                 mySub ? (
-                                  <span className="text-blue-700">{t('web_open_you_submitted')}</span>
+                                  <span className="text-blue-700 dark:text-blue-400">{t('web_open_you_submitted')}</span>
                                 ) : isManager && matchingCount > 0 ? (
-                                  <span className="text-blue-700">{t('web_open_n_submitted', { count: matchingCount })}</span>
+                                  <span className="text-blue-700 dark:text-blue-400">{t('web_open_n_submitted', { count: matchingCount })}</span>
                                 ) : (
-                                  <span className="text-slate-500">{t('status_open')}</span>
+                                  <span className="text-slate-500 dark:text-slate-400">{t('status_open')}</span>
                                 )
                               ) : shift.status === 'conflict' || shift.candidateUids.length > 1 ? (
-                                <span className="text-amber-700">
+                                <span className="text-amber-700 dark:text-amber-400">
                                   {t('web_multi_person_overlap_count', { count: shift.candidateUids.length })}
                                 </span>
                               ) : shift.status === 'pending_change' ? (
-                                <span className="text-amber-700">{t('web_change_requested')}</span>
+                                <span className="text-amber-700 dark:text-amber-400">{t('web_change_requested')}</span>
                               ) : shift.status === 'completed' ? (
-                                <span className="text-emerald-700">{t('status_completed')}</span>
+                                <span className="text-emerald-700 dark:text-emerald-400">{t('status_completed')}</span>
                               ) : (
-                                <span className="text-slate-600">{t('status_scheduled')}</span>
+                                <span className="text-slate-600 dark:text-slate-400">{t('status_scheduled')}</span>
                               )}
                             </div>
                             {shift.fairnessNote && (
-                              <div className="text-[11px] text-slate-500 truncate" title={shift.fairnessNote}>
+                              <div className="text-[11px] text-slate-500 dark:text-slate-400 truncate" title={shift.fairnessNote}>
                                 {shift.fairnessNote}
                               </div>
                             )}
@@ -1311,7 +1311,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleWithdrawSubmission(mySub.id)}
-                                    className="px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer"
+                                    className="px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                                   >
                                     {t('btn_withdraw_submission')}
                                   </button>
@@ -1319,7 +1319,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                                   <button
                                     type="button"
                                     onClick={() => handleSubmitForOpenShift(shift)}
-                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-white bg-blue-700 rounded-md hover:bg-blue-800 cursor-pointer"
+                                    className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-md hover:bg-blue-800 dark:hover:bg-blue-700 cursor-pointer"
                                   >
                                     <Hand className="w-3.5 h-3.5" />
                                     {t('submit')}
@@ -1330,7 +1330,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => openEditModal(shift)}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer"
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                                 >
                                   <Pencil className="w-3.5 h-3.5" />
                                   {t('btn_edit')}
@@ -1340,7 +1340,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                                 <button
                                   type="button"
                                   onClick={() => openChangeModal(shift)}
-                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer"
+                                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                                 >
                                   <ArrowRightLeft className="w-3.5 h-3.5" />
                                   {t('web_change_short')}
@@ -1361,21 +1361,21 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Modal: Submit Shift Availability */}
       {showSubmitShift && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   {t('dialog_submit_availability')}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   {t('web_modal_submit_avail_desc')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSubmitShift(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
@@ -1385,13 +1385,13 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
             <form onSubmit={handleSubmitAvailability} className="space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('web_quick_pick_days', { monday: selectedWeekMonday })}
                   </label>
                   <button
                     type="button"
                     onClick={() => setSubDates(weekDatesForSubmit.slice(0, 5))}
-                    className="text-[11px] font-medium text-blue-700 hover:underline cursor-pointer"
+                    className="text-[11px] font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
                   >
                     {t('web_select_mon_fri')}
                   </button>
@@ -1409,8 +1409,8 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                         onClick={() => toggleSubDate(dateIso)}
                         className={`py-2 px-1 rounded-lg border text-center transition-colors cursor-pointer ${
                           active
-                            ? 'bg-blue-700 border-blue-700 text-white'
-                            : 'bg-white border-slate-200 text-slate-700 hover:bg-slate-50'
+                            ? 'bg-blue-700 dark:bg-blue-600 border-blue-700 dark:border-blue-500 text-white'
+                            : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800/70'
                         }`}
                       >
                         <div className="text-[10px] opacity-80">{label}</div>
@@ -1422,7 +1422,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               </div>
 
               <div className="space-y-2">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('web_shift_preset')}
                 </label>
                 <div className="flex flex-wrap gap-1.5">
@@ -1436,7 +1436,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                         setSubStart(tpl.startTime);
                         setSubEnd(tpl.endTime);
                       }}
-                      className="px-2.5 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-md cursor-pointer"
+                      className="px-2.5 py-1.5 text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-md cursor-pointer"
                     >
                       {tpl.title} ({tpl.startTime}–{tpl.endTime})
                     </button>
@@ -1446,18 +1446,18 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('web_shift_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('web_shift_label')}</label>
                   <input
                     type="text"
                     maxLength={120}
                     value={subTitle}
                     onChange={(e) => setSubTitle(e.target.value)}
                     placeholder={t('default_shift_morning')}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('department_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('department_label')}</label>
                   <input
                     type="text"
                     required
@@ -1465,43 +1465,43 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                     value={subDept}
                     onChange={(e) => setSubDept(e.target.value)}
                     placeholder={t('web_dept_any_placeholder')}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('web_available_start')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('web_available_start')}</label>
                   <input
                     type="time"
                     required
                     value={subStart}
                     onChange={(e) => setSubStart(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('web_available_end')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('web_available_end')}</label>
                   <input
                     type="time"
                     required
                     value={subEnd}
                     onChange={(e) => setSubEnd(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">{t('notes_optional')}</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('notes_optional')}</label>
                 <input
                   type="text"
                   maxLength={300}
                   value={subNotes}
                   onChange={(e) => setSubNotes(e.target.value)}
                   placeholder={t('web_avail_notes_placeholder')}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                 />
               </div>
 
@@ -1509,14 +1509,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowSubmitShift(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={busy || subDates.length === 0}
-                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {busy ? t('web_submitting') : t('web_submit_days_count', { count: subDates.length })}
                 </button>
@@ -1528,21 +1528,21 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Modal: Configure & Generate Weekly Schedule */}
       {showWeekConfig && isManager && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-2xl w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   {t('web_week_auto_templates')}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   {t('web_week_auto_templates_desc')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowWeekConfig(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
@@ -1550,7 +1550,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
             </div>
 
             <div className="space-y-1">
-              <label className="block text-xs font-medium text-slate-700">
+              <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 {t('web_week_starting_monday')}
               </label>
               <input
@@ -1561,13 +1561,13 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                     setSelectedWeekMonday(getMondayOfWeek(e.target.value));
                   }
                 }}
-                className="px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                className="px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
               />
             </div>
 
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-medium text-slate-700">{t('web_daily_shift_slots')}</span>
+                <span className="text-xs font-medium text-slate-700 dark:text-slate-300">{t('web_daily_shift_slots')}</span>
                 <button
                   type="button"
                   onClick={() =>
@@ -1582,7 +1582,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                       },
                     ])
                   }
-                  className="text-xs font-medium text-blue-700 hover:underline cursor-pointer"
+                  className="text-xs font-medium text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
                 >
                   {t('web_add_slot_template')}
                 </button>
@@ -1592,14 +1592,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 {templates.map((tpl, idx) => (
                   <div
                     key={idx}
-                    className="p-3 border border-slate-200 rounded-lg grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
+                    className="p-3 border border-slate-200 dark:border-slate-800 rounded-lg grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-center"
                   >
                     <input
                       type="text"
                       value={tpl.title}
                       maxLength={120}
                       onChange={(e) => updateTemplateField(idx, { title: e.target.value })}
-                      className="sm:col-span-4 px-2.5 py-1.5 text-xs border border-slate-200 rounded-md"
+                      className="sm:col-span-4 px-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-800 rounded-md"
                       placeholder={t('shift_title_label')}
                     />
                     <input
@@ -1607,30 +1607,30 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                       value={tpl.department}
                       maxLength={60}
                       onChange={(e) => updateTemplateField(idx, { department: e.target.value })}
-                      className="sm:col-span-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-md"
+                      className="sm:col-span-2 px-2.5 py-1.5 text-xs border border-slate-200 dark:border-slate-800 rounded-md"
                       placeholder={t('department_label')}
                     />
                     <input
                       type="time"
                       value={tpl.startTime}
                       onChange={(e) => updateTemplateField(idx, { startTime: e.target.value })}
-                      className="sm:col-span-2 px-2 py-1.5 text-xs font-mono border border-slate-200 rounded-md"
+                      className="sm:col-span-2 px-2 py-1.5 text-xs font-mono border border-slate-200 dark:border-slate-800 rounded-md"
                     />
                     <input
                       type="time"
                       value={tpl.endTime}
                       onChange={(e) => updateTemplateField(idx, { endTime: e.target.value })}
-                      className="sm:col-span-2 px-2 py-1.5 text-xs font-mono border border-slate-200 rounded-md"
+                      className="sm:col-span-2 px-2 py-1.5 text-xs font-mono border border-slate-200 dark:border-slate-800 rounded-md"
                     />
                     <div className="sm:col-span-2 flex items-center justify-between gap-2">
-                      <label className="inline-flex items-center gap-1 text-[11px] text-slate-600 cursor-pointer">
+                      <label className="inline-flex items-center gap-1 text-[11px] text-slate-600 dark:text-slate-400 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={tpl.includeWeekends}
                           onChange={(e) =>
                             updateTemplateField(idx, { includeWeekends: e.target.checked })
                           }
-                          className="rounded border-slate-300"
+                          className="rounded border-slate-300 dark:border-slate-700"
                         />
                         {t('web_sat_sun')}
                       </label>
@@ -1640,7 +1640,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                           onClick={() =>
                             setTemplates((prev) => prev.filter((_, i) => i !== idx))
                           }
-                          className="p-1 text-slate-400 hover:text-red-600 cursor-pointer"
+                          className="p-1 text-slate-400 dark:text-slate-500 hover:text-red-600 dark:hover:text-red-400 cursor-pointer"
                           aria-label={t('web_remove_slot')}
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -1656,7 +1656,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               <button
                 type="button"
                 onClick={() => setShowWeekConfig(false)}
-                className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
               >
                 {t('cancel')}
               </button>
@@ -1664,7 +1664,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 type="button"
                 disabled={busy}
                 onClick={() => handleOneClickGenerateWeek(templates)}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
               >
                 <CalendarPlus className="w-3.5 h-3.5" />
                 {busy ? t('web_generating_week') : t('web_generate_fair_week')}
@@ -1676,16 +1676,16 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Modal: Manual Manager Edit Shift */}
       {editingShift && isManager && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t('web_edit_shift_manually')}
               </h2>
               <button
                 type="button"
                 onClick={() => setEditingShift(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
@@ -1695,65 +1695,65 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
             <form onSubmit={handleSaveManualEdit} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('shift_title_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('shift_title_label')}</label>
                   <input
                     type="text"
                     required
                     maxLength={120}
                     value={editTitle}
                     onChange={(e) => setEditTitle(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('department_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('department_label')}</label>
                   <input
                     type="text"
                     required
                     maxLength={60}
                     value={editDept}
                     onChange={(e) => setEditDept(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('date_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('date_label')}</label>
                   <input
                     type="date"
                     required
                     value={editDate}
                     onChange={(e) => setEditDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('start_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('start_label')}</label>
                   <input
                     type="time"
                     required
                     value={editStart}
                     onChange={(e) => setEditStart(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('end_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('end_label')}</label>
                   <input
                     type="time"
                     required
                     value={editEnd}
                     onChange={(e) => setEditEnd(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('assigned_staff_label')}
                   </label>
                   <select
@@ -1767,7 +1767,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                         setEditStatus('scheduled');
                       }
                     }}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
                   >
                     <option value="">{t('web_leave_blank_open_opt')}</option>
                     {fairnessMetrics.map((m) => (
@@ -1780,7 +1780,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 </div>
 
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('web_status_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('web_status_label')}</label>
                   <select
                     value={editStatus}
                     onChange={(e) => {
@@ -1790,7 +1790,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                         setEditAssignedUid('');
                       }
                     }}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg"
                   >
                     <option value="scheduled">{t('status_scheduled')}</option>
                     <option value="open">{t('web_status_open_opt')}</option>
@@ -1802,7 +1802,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('fairness_shift_note_label')}
                 </label>
                 <input
@@ -1810,7 +1810,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   maxLength={300}
                   value={editNote}
                   onChange={(e) => setEditNote(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                 />
               </div>
 
@@ -1819,7 +1819,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   type="button"
                   disabled={busy}
                   onClick={() => handleDeleteShift(editingShift)}
-                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-red-700 bg-white border border-red-200 rounded-lg hover:bg-red-50 cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium text-red-700 dark:text-red-400 bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50 cursor-pointer"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
                   {t('web_delete_shift')}
@@ -1829,14 +1829,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   <button
                     type="button"
                     onClick={() => setEditingShift(null)}
-                    className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                   >
                     {t('cancel')}
                   </button>
                   <button
                     type="submit"
                     disabled={busy}
-                    className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                    className="px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                   >
                     {busy ? t('web_saving') : t('web_save_manual_changes')}
                   </button>
@@ -1849,14 +1849,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Modal: Schedule Shift (supports Multi-Candidate Fairness Selection) */}
       {showNewShift && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-5 max-h-[90vh] overflow-y-auto">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">{t('web_schedule_new_shift')}</h2>
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">{t('web_schedule_new_shift')}</h2>
               <button
                 type="button"
                 onClick={() => setShowNewShift(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
@@ -1866,7 +1866,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
             <form onSubmit={handleCreateShift} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('shift_title_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('shift_title_label')}</label>
                   <input
                     type="text"
                     required
@@ -1874,67 +1874,67 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                     value={newTitle}
                     onChange={(e) => setNewTitle(e.target.value)}
                     placeholder={t('default_shift_morning')}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('department_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('department_label')}</label>
                   <input
                     type="text"
                     required
                     maxLength={60}
                     value={newDept}
                     onChange={(e) => setNewDept(e.target.value)}
-                    className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('date_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('date_label')}</label>
                   <input
                     type="date"
                     required
                     value={newDate}
                     onChange={(e) => setNewDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('start_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('start_label')}</label>
                   <input
                     type="time"
                     required
                     value={newStart}
                     onChange={(e) => setNewStart(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('end_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('end_label')}</label>
                   <input
                     type="time"
                     required
                     value={newEnd}
                     onChange={(e) => setNewEnd(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
 
               <div className="space-y-2">
                 <div className="flex items-center justify-between">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {isManager
                       ? t('web_candidates_manager_label')
                       : t('web_candidates_staff_label')}
                   </label>
-                  <span className="text-[11px] text-slate-500">
+                  <span className="text-[11px] text-slate-500 dark:text-slate-400">
                     {t('web_sorted_lowest_load')}
                   </span>
                 </div>
-                <div className="border border-slate-200 rounded-lg divide-y divide-slate-100 max-h-44 overflow-y-auto">
+                <div className="border border-slate-200 dark:border-slate-800 rounded-lg divide-y divide-slate-100 dark:divide-slate-800 max-h-44 overflow-y-auto">
                   {(isManager ? fairnessMetrics : fairnessMetrics.filter((m) => m.uid === profile.uid)).map(
                     (member) => {
                       const checked = selectedCandidateUids.includes(member.uid);
@@ -1942,7 +1942,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                       return (
                         <label
                           key={member.uid}
-                          className={`px-3 py-2 flex items-center justify-between gap-3 text-xs hover:bg-slate-50 cursor-pointer ${
+                          className={`px-3 py-2 flex items-center justify-between gap-3 text-xs hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer ${
                             isOff ? 'opacity-60' : ''
                           }`}
                         >
@@ -1952,15 +1952,15 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                               checked={checked}
                               disabled={isOff}
                               onChange={() => toggleCandidate(member.uid)}
-                              className="rounded border-slate-300 text-blue-700 focus:ring-blue-600 disabled:opacity-40"
+                              className="rounded border-slate-300 dark:border-slate-700 text-blue-700 dark:text-blue-400 focus:ring-blue-600 disabled:opacity-40"
                             />
-                            <span className="font-medium text-slate-900">{member.displayName}</span>
-                            <span className="text-slate-500">· {member.department}</span>
+                            <span className="font-medium text-slate-900 dark:text-slate-100">{member.displayName}</span>
+                            <span className="text-slate-500 dark:text-slate-400">· {member.department}</span>
                             {isOff && (
-                              <span className="text-red-700 font-medium">{t('web_approved_off_badge')}</span>
+                              <span className="text-red-700 dark:text-red-400 font-medium">{t('web_approved_off_badge')}</span>
                             )}
                           </span>
-                          <span className="font-mono tabular-nums text-slate-600">
+                          <span className="font-mono tabular-nums text-slate-600 dark:text-slate-400">
                             {member.effectiveTotalHours.toFixed(1)}h / {member.weeklyHoursTarget}h
                           </span>
                         </label>
@@ -1971,15 +1971,15 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
               </div>
 
               {selectedCandidateUids.length > 1 && (
-                <label className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 border border-slate-200 text-xs text-slate-700 cursor-pointer">
+                <label className="flex items-start gap-2.5 p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 cursor-pointer">
                   <input
                     type="checkbox"
                     checked={autoArrangeOnCreate}
                     onChange={(e) => setAutoArrangeOnCreate(e.target.checked)}
-                    className="mt-0.5 rounded border-slate-300 text-blue-700 focus:ring-blue-600"
+                    className="mt-0.5 rounded border-slate-300 dark:border-slate-700 text-blue-700 dark:text-blue-400 focus:ring-blue-600"
                   />
                   <span>
-                    <span className="font-medium text-slate-900 block">
+                    <span className="font-medium text-slate-900 dark:text-slate-100 block">
                       {t('web_auto_select_fairest')}
                     </span>
                     {t('web_auto_select_fairest_desc')}
@@ -1991,14 +1991,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowNewShift(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={busy || (!isManager && selectedCandidateUids.length === 0)}
-                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {busy
                     ? t('web_saving')
@@ -2014,24 +2014,24 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
       {/* Modal: Request Schedule Change */}
       {changeTargetShift && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-lg w-full p-6 space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-lg w-full p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t('dialog_request_change')}
               </h2>
               <button
                 type="button"
                 onClick={() => setChangeTargetShift(null)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="text-xs text-slate-600 bg-slate-50 border border-slate-200 rounded-lg p-3">
-              <div className="font-semibold text-slate-900">{changeTargetShift.title}</div>
+            <div className="text-xs text-slate-600 dark:text-slate-400 bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-800 rounded-lg p-3">
+              <div className="font-semibold text-slate-900 dark:text-slate-100">{changeTargetShift.title}</div>
               <div className="font-mono tabular-nums mt-0.5">
                 {t('web_current_prefix')} {changeTargetShift.date} · {changeTargetShift.startTime}–{changeTargetShift.endTime} ·{' '}
                 <span className="font-sans">{changeTargetShift.assignedName}</span>
@@ -2040,11 +2040,11 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
             <form onSubmit={handleSubmitChange} className="space-y-4">
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">{t('web_change_type')}</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('web_change_type')}</label>
                 <select
                   value={changeType}
                   onChange={(e) => setChangeType(e.target.value as ScheduleChangeType)}
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 >
                   <option value="time_change">{t('change_type_time_change')}</option>
                   <option value="swap">{t('change_type_swap')}</option>
@@ -2055,13 +2055,13 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
               {(changeType === 'swap' || changeType === 'claim') && (
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('web_proposed_assignee')}
                   </label>
                   <select
                     value={proposedAssigneeUid}
                     onChange={(e) => setProposedAssigneeUid(e.target.value)}
-                    className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   >
                     {staffDirectory.map((member) => (
                       <option key={member.uid} value={member.uid}>
@@ -2074,39 +2074,39 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
 
               <div className="grid grid-cols-3 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('proposed_date_iso')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('proposed_date_iso')}</label>
                   <input
                     type="date"
                     required
                     value={proposedDate}
                     onChange={(e) => setProposedDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('start_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('start_label')}</label>
                   <input
                     type="time"
                     required
                     value={proposedStart}
                     onChange={(e) => setProposedStart(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">{t('end_label')}</label>
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('end_label')}</label>
                   <input
                     type="time"
                     required
                     value={proposedEnd}
                     onChange={(e) => setProposedEnd(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">{t('reason_label')}</label>
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">{t('reason_label')}</label>
                 <textarea
                   required
                   rows={3}
@@ -2114,7 +2114,7 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                   value={changeReason}
                   onChange={(e) => setChangeReason(e.target.value)}
                   placeholder={t('web_reason_placeholder_manager')}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -2122,14 +2122,14 @@ export const ScheduleFairnessView: React.FC<ScheduleFairnessViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setChangeTargetShift(null)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {busy ? t('web_submitting') : t('web_submit_manager_approval')}
                 </button>

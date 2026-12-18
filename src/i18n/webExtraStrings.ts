@@ -41,6 +41,14 @@ export const EN_WEB_EXTRA = {
   web_welcome_preparing: 'Preparing schedule & team fairness workspace',
   web_welcome_ready: 'Ready',
   web_support_button: 'Support',
+  web_seasonal_greeting: 'Merry Christmas',
+  web_seasonal_snow_on: 'Show snowfall',
+  web_seasonal_snow_off: 'Hide snowfall',
+  web_theme_label: 'Theme',
+  web_theme_system: 'Auto',
+  web_theme_light: 'Light',
+  web_theme_dark: 'Dark',
+  web_theme_help: 'Auto follows your device light or dark appearance.',
 } as const;
 
 export type WebExtraKey = keyof typeof EN_WEB_EXTRA;
@@ -85,6 +93,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: '正在準備班表與公平排班工作區',
     web_welcome_ready: '準備就緒',
     web_support_button: '技術支援',
+    web_seasonal_greeting: '聖誕快樂',
+    web_seasonal_snow_on: '顯示飄雪',
+    web_seasonal_snow_off: '隱藏飄雪',
+    web_theme_label: '外觀主題',
+    web_theme_system: '自動',
+    web_theme_light: '淺色',
+    web_theme_dark: '深色',
+    web_theme_help: '自動會跟隨裝置的淺色或深色外觀設定。',
   },
 
   'zh-Hans': {
@@ -124,6 +140,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: '正在准备排班与公平工时工作区',
     web_welcome_ready: '准备就绪',
     web_support_button: '支持中心',
+    web_seasonal_greeting: '圣诞快乐',
+    web_seasonal_snow_on: '显示飘雪',
+    web_seasonal_snow_off: '隐藏飘雪',
+    web_theme_label: '外观主题',
+    web_theme_system: '自动',
+    web_theme_light: '浅色',
+    web_theme_dark: '深色',
+    web_theme_help: '自动会跟随设备的浅色或深色外观设置。',
   },
 
   ja: {
@@ -164,6 +188,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'シフト・公平性ワークスペースを準備中',
     web_welcome_ready: '準備完了',
     web_support_button: 'サポート',
+    web_seasonal_greeting: 'メリークリスマス',
+    web_seasonal_snow_on: '雪を表示',
+    web_seasonal_snow_off: '雪を非表示',
+    web_theme_label: 'テーマ',
+    web_theme_system: '自動',
+    web_theme_light: 'ライト',
+    web_theme_dark: 'ダーク',
+    web_theme_help: '自動はお使いのデバイスの外観設定に連動します。',
   },
 
   ko: {
@@ -205,6 +237,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: '일정 및 공정 근무 워크스페이스 준비 중',
     web_welcome_ready: '준비 완료',
     web_support_button: '고객 지원',
+    web_seasonal_greeting: '메리 크리스마스',
+    web_seasonal_snow_on: '눈 효과 켜기',
+    web_seasonal_snow_off: '눈 효과 끄기',
+    web_theme_label: '테마',
+    web_theme_system: '자동',
+    web_theme_light: '라이트',
+    web_theme_dark: '다크',
+    web_theme_help: '자동은 기기의 라이트/다크 모드 설정을 따릅니다.',
   },
 
   es: {
@@ -248,6 +288,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Preparando horario y espacio de equidad',
     web_welcome_ready: 'Listo',
     web_support_button: 'Soporte',
+    web_seasonal_greeting: 'Feliz Navidad',
+    web_seasonal_snow_on: 'Mostrar nieve',
+    web_seasonal_snow_off: 'Ocultar nieve',
+    web_theme_label: 'Tema',
+    web_theme_system: 'Auto',
+    web_theme_light: 'Claro',
+    web_theme_dark: 'Oscuro',
+    web_theme_help: 'Auto sigue la apariencia clara u oscura de tu dispositivo.',
   },
 
   de: {
@@ -291,6 +339,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Schichtplan & Fairness-Arbeitsbereich wird vorbereitet',
     web_welcome_ready: 'Bereit',
     web_support_button: 'Support',
+    web_seasonal_greeting: 'Frohe Weihnachten',
+    web_seasonal_snow_on: 'Schneefall anzeigen',
+    web_seasonal_snow_off: 'Schneefall ausblenden',
+    web_theme_label: 'Design',
+    web_theme_system: 'Auto',
+    web_theme_light: 'Hell',
+    web_theme_dark: 'Dunkel',
+    web_theme_help: 'Auto übernimmt das helle oder dunkle Systemdesign Ihres Geräts.',
   },
 
   fr: {
@@ -334,6 +390,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Préparation du planning et de l’espace d’équité',
     web_welcome_ready: 'Prêt',
     web_support_button: 'Support',
+    web_seasonal_greeting: 'Joyeux Noël',
+    web_seasonal_snow_on: 'Afficher la neige',
+    web_seasonal_snow_off: 'Masquer la neige',
+    web_theme_label: 'Thème',
+    web_theme_system: 'Auto',
+    web_theme_light: 'Clair',
+    web_theme_dark: 'Sombre',
+    web_theme_help: 'Auto suit l’apparence claire ou sombre de votre appareil.',
   },
 
   pt: {
@@ -377,6 +441,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Preparando escala e espaço de equidade',
     web_welcome_ready: 'Pronto',
     web_support_button: 'Suporte',
+    web_seasonal_greeting: 'Feliz Natal',
+    web_seasonal_snow_on: 'Mostrar neve',
+    web_seasonal_snow_off: 'Ocultar neve',
+    web_theme_label: 'Tema',
+    web_theme_system: 'Auto',
+    web_theme_light: 'Claro',
+    web_theme_dark: 'Escuro',
+    web_theme_help: 'Auto segue a aparência clara ou escura do seu dispositivo.',
   },
 
   it: {
@@ -420,6 +492,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Preparazione turni ed equità operativa',
     web_welcome_ready: 'Pronto',
     web_support_button: 'Supporto',
+    web_seasonal_greeting: 'Buon Natale',
+    web_seasonal_snow_on: 'Mostra neve',
+    web_seasonal_snow_off: 'Nascondi neve',
+    web_theme_label: 'Tema',
+    web_theme_system: 'Auto',
+    web_theme_light: 'Chiaro',
+    web_theme_dark: 'Scuro',
+    web_theme_help: 'Auto segue l’aspetto chiaro o scuro del dispositivo.',
   },
 
   vi: {
@@ -460,6 +540,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Đang chuẩn bị lịch ca và không gian công bằng',
     web_welcome_ready: 'Sẵn sàng',
     web_support_button: 'Hỗ trợ',
+    web_seasonal_greeting: 'Giáng sinh vui vẻ',
+    web_seasonal_snow_on: 'Hiện tuyết rơi',
+    web_seasonal_snow_off: 'Ẩn tuyết rơi',
+    web_theme_label: 'Giao diện',
+    web_theme_system: 'Tự động',
+    web_theme_light: 'Sáng',
+    web_theme_dark: 'Tối',
+    web_theme_help: 'Tự động theo cài đặt sáng hoặc tối của thiết bị.',
   },
 
   th: {
@@ -500,6 +588,14 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'กำลังเตรียมตารางกะและพื้นที่ทำงาน',
     web_welcome_ready: 'พร้อมใช้งาน',
     web_support_button: 'ศูนย์ช่วยเหลือ',
+    web_seasonal_greeting: 'สุขสันต์วันคริสต์มาส',
+    web_seasonal_snow_on: 'แสดงหิมะ',
+    web_seasonal_snow_off: 'ซ่อนหิมะ',
+    web_theme_label: 'ธีม',
+    web_theme_system: 'อัตโนมัติ',
+    web_theme_light: 'สว่าง',
+    web_theme_dark: 'มืด',
+    web_theme_help: 'อัตโนมัติจะปรับตามโหมดสว่างหรือมืดของอุปกรณ์',
   },
 
   id: {
@@ -543,5 +639,13 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_welcome_preparing: 'Menyiapkan jadwal & ruang kerja adil',
     web_welcome_ready: 'Siap',
     web_support_button: 'Bantuan',
+    web_seasonal_greeting: 'Selamat Natal',
+    web_seasonal_snow_on: 'Tampilkan salju',
+    web_seasonal_snow_off: 'Sembunyikan salju',
+    web_theme_label: 'Tema',
+    web_theme_system: 'Otomatis',
+    web_theme_light: 'Terang',
+    web_theme_dark: 'Gelap',
+    web_theme_help: 'Otomatis mengikuti tampilan terang atau gelap perangkat Anda.',
   },
 };

@@ -19,8 +19,12 @@ import {
 } from 'lucide-react';
 import { auth, googleProvider } from '../firebase';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useTheme } from '../theme/ThemeContext';
 import { LanguageSelector } from './LanguageSelector';
+import { ThemeSelector } from './ThemeSelector';
 import { PlatformLinksBar } from './PlatformLinksBar';
+import { useSeasonalActive } from '../utils/seasonal';
+import { HollySprigIcon, SantaHatIcon, SnowfallOverlay } from './ChristmasDecor';
 
 interface AuthGateProps {
   currentUser: User | null;
@@ -32,6 +36,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
   onVerificationConfirmed,
 }) => {
   const { t } = useLanguage();
+  const { resolvedTheme } = useTheme();
+  const seasonalActive = useSeasonalActive();
   const [mode, setMode] = useState<'signin' | 'register'>('signin');
   const [displayName, setDisplayName] = useState('');
   const [email, setEmail] = useState('');
@@ -175,33 +181,37 @@ export const AuthGate: React.FC<AuthGateProps> = ({
   // State: Signed in with Email/Password, awaiting email verification
   if (currentUser && !currentUser.emailVerified) {
     return (
-      <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-md w-full mx-auto bg-white border border-slate-200 rounded-xl p-8 space-y-6">
-          <div className="flex items-center justify-between gap-2">
-            <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-700">
+      <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-150">
+        {seasonalActive && <SnowfallOverlay surface={resolvedTheme} density="subtle" />}
+        <div className="relative z-10 max-w-md w-full mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-8 space-y-6">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <div className="inline-flex items-center gap-2 text-xs font-medium text-amber-700 dark:text-amber-400">
               <Clock className="w-4 h-4 shrink-0" />
               <span>{t('email_verification_required')}</span>
             </div>
-            <LanguageSelector />
+            <div className="flex items-center gap-2">
+              <ThemeSelector />
+              <LanguageSelector />
+            </div>
           </div>
 
           <div className="space-y-2">
-            <h1 className="text-xl font-semibold text-slate-900 tracking-tight">
+            <h1 className="text-xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
               {t('web_auth_verify_heading')}
             </h1>
-            <p className="text-sm text-slate-600 leading-relaxed">
+            <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
               {t('web_auth_verify_body', { email: currentUser.email || '' })}
             </p>
           </div>
 
           {errorMsg && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700">
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-400">
               {errorMsg}
             </div>
           )}
 
           {infoMsg && (
-            <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+            <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-xs text-emerald-700 dark:text-emerald-400">
               {infoMsg}
             </div>
           )}
@@ -221,7 +231,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
               type="button"
               disabled={busy || resendCooldown > 0}
               onClick={handleResendVerification}
-              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors cursor-pointer"
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-medium text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors cursor-pointer"
             >
               <RefreshCw className="w-4 h-4" />
               {resendCooldown > 0
@@ -230,14 +240,14 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             </button>
           </div>
 
-          <div className="pt-4 border-t border-slate-200 flex items-center justify-between text-xs text-slate-500">
+          <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
             <span className="truncate">
               {t('web_auth_signed_in_as', { email: currentUser.email || '' })}
             </span>
             <button
               type="button"
               onClick={() => signOut(auth)}
-              className="inline-flex items-center gap-1.5 font-medium text-slate-700 hover:text-slate-900 shrink-0 cursor-pointer"
+              className="inline-flex items-center gap-1.5 font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-100 shrink-0 cursor-pointer"
             >
               <LogOut className="w-3.5 h-3.5" />
               {t('sign_out')}
@@ -245,7 +255,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
           </div>
         </div>
 
-        <div className="max-w-md w-full mx-auto mt-4 bg-white border border-slate-200 rounded-xl px-5 py-4">
+        <div className="max-w-md w-full mx-auto mt-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-5 py-4">
           <PlatformLinksBar compact />
         </div>
       </div>
@@ -254,13 +264,17 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
   // State: Unauthenticated Sign-In / Registration
   return (
-    <div className="min-h-screen bg-slate-50 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-4xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white border border-slate-200 rounded-xl overflow-hidden">
+    <div className="min-h-screen bg-slate-50 dark:bg-slate-950 flex flex-col justify-center py-12 px-4 sm:px-6 lg:px-8 transition-colors duration-150">
+      {seasonalActive && <SnowfallOverlay surface={resolvedTheme} density="subtle" />}
+      <div className="relative z-10 max-w-4xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         {/* Left Operational Context Column */}
-        <div className="lg:col-span-5 bg-slate-900 text-slate-100 p-8 flex flex-col justify-between space-y-8">
+        <div className="lg:col-span-5 bg-slate-900 dark:bg-slate-950 dark:border-b lg:dark:border-b-0 lg:dark:border-r dark:border-slate-800 text-slate-100 p-8 flex flex-col justify-between space-y-8">
           <div className="space-y-4">
-            <div className="text-lg font-bold tracking-tight text-white">
-              {t('app_name')}
+            <div className="relative inline-block text-lg font-bold tracking-tight text-white">
+              {seasonalActive && (
+                <SantaHatIcon className="pointer-events-none absolute -top-3 -left-2.5 w-6 h-5 -rotate-12" />
+              )}
+              <span>{t('app_name')}</span>
             </div>
             <h1 className="text-2xl font-semibold tracking-tight text-white leading-snug">
               {t('tagline')}
@@ -268,6 +282,12 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             <p className="text-sm text-slate-300 leading-relaxed">
               {t('web_auth_subtitle_hero')}
             </p>
+            {seasonalActive && (
+              <div className="inline-flex items-center gap-2 pt-1 text-xs font-medium text-amber-200">
+                <HollySprigIcon className="w-5 h-4 shrink-0" />
+                <span>{t('web_seasonal_greeting')}</span>
+              </div>
+            )}
           </div>
 
           <div className="space-y-4 text-xs text-slate-300 border-t border-slate-800 pt-6">
@@ -285,7 +305,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         {/* Right Form Column */}
         <div className="lg:col-span-7 p-8 space-y-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div className="inline-flex p-1 bg-slate-100 rounded-lg">
+            <div className="inline-flex p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
               <button
                 type="button"
                 onClick={() => {
@@ -295,8 +315,8 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 }}
                 className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                   mode === 'signin'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {t('auth_mode_sign_in')}
@@ -310,22 +330,25 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 }}
                 className={`px-3.5 py-1.5 text-xs font-medium rounded-md transition-colors cursor-pointer ${
                   mode === 'register'
-                    ? 'bg-white text-slate-900 shadow-sm'
-                    : 'text-slate-600 hover:text-slate-900'
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                    : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
                 }`}
               >
                 {t('auth_mode_sign_up')}
               </button>
             </div>
 
-            <LanguageSelector />
+            <div className="flex items-center gap-2 flex-wrap">
+              <ThemeSelector />
+              <LanguageSelector />
+            </div>
           </div>
 
           {errorMsg && (
-            <div className="p-3 rounded-lg bg-red-50 border border-red-200 text-xs text-red-700 space-y-2">
+            <div className="p-3 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 text-xs text-red-700 dark:text-red-400 space-y-2">
               <p>{errorMsg}</p>
               {providerDisabledHelp && (
-                <div className="pt-1 border-t border-red-200 text-slate-700 space-y-1">
+                <div className="pt-1 border-t border-red-200 dark:border-red-900 text-slate-700 dark:text-slate-300 space-y-1">
                   <p className="font-medium">{t('web_auth_provider_help_title')}</p>
                   <ol className="list-decimal list-inside space-y-0.5">
                     <li>{t('web_auth_provider_help_1', { project: 'silken-eye-377716' })}</li>
@@ -338,7 +361,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
           )}
 
           {infoMsg && (
-            <div className="p-3 rounded-lg bg-emerald-50 border border-emerald-200 text-xs text-emerald-700">
+            <div className="p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-900 text-xs text-emerald-700 dark:text-emerald-400">
               {infoMsg}
             </div>
           )}
@@ -346,7 +369,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
           <form onSubmit={handleEmailSubmit} className="space-y-4">
             {mode === 'register' && (
               <div className="space-y-1.5">
-                <label htmlFor="auth-name" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="auth-name" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('full_name_label')}
                 </label>
                 <input
@@ -357,13 +380,13 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                   value={displayName}
                   onChange={(e) => setDisplayName(e.target.value)}
                   placeholder="Jordan Rivera"
-                  className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                  className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
                 />
               </div>
             )}
 
             <div className="space-y-1.5">
-              <label htmlFor="auth-email" className="block text-xs font-medium text-slate-700">
+              <label htmlFor="auth-email" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                 {t('web_auth_work_email')}
               </label>
               <input
@@ -373,20 +396,20 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="name@company.com"
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
               />
             </div>
 
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label htmlFor="auth-password" className="block text-xs font-medium text-slate-700">
+                <label htmlFor="auth-password" className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('password_label')}
                 </label>
                 {mode === 'signin' && (
                   <button
                     type="button"
                     onClick={handlePasswordReset}
-                    className="text-xs text-blue-700 hover:underline cursor-pointer"
+                    className="text-xs text-blue-700 dark:text-blue-400 hover:underline cursor-pointer"
                   >
                     {t('forgot_password')}
                   </button>
@@ -400,7 +423,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder={t('min_6_chars')}
-                className="w-full px-3 py-2 text-sm bg-white border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
+                className="w-full px-3 py-2 text-sm bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 placeholder:text-slate-400 dark:placeholder:text-slate-500 border border-slate-200 dark:border-slate-700 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600 focus:border-blue-600"
               />
             </div>
 
@@ -419,10 +442,10 @@ export const AuthGate: React.FC<AuthGateProps> = ({
 
           <div className="relative">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-slate-200" />
+              <div className="w-full border-t border-slate-200 dark:border-slate-800" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="px-2 bg-white text-slate-500">
+              <span className="px-2 bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400">
                 {t('web_auth_or_google')}
               </span>
             </div>
@@ -432,7 +455,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
             type="button"
             disabled={busy}
             onClick={handleGoogleSignIn}
-            className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-medium text-slate-800 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 transition-colors cursor-pointer"
+            className="w-full inline-flex items-center justify-center gap-2.5 px-4 py-2.5 text-sm font-medium text-slate-800 dark:text-slate-100 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 disabled:opacity-50 transition-colors cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
               <path
@@ -457,7 +480,7 @@ export const AuthGate: React.FC<AuthGateProps> = ({
         </div>
       </div>
 
-      <div className="max-w-4xl w-full mx-auto mt-4 bg-white border border-slate-200 rounded-xl px-6 py-4">
+      <div className="max-w-4xl w-full mx-auto mt-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-6 py-4">
         <PlatformLinksBar />
       </div>
     </div>

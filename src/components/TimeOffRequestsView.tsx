@@ -118,10 +118,10 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       {/* Page Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {t('time_off_title')}
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {t('time_off_subtitle')}
           </p>
         </div>
@@ -134,7 +134,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
             setEndDate(today);
             setShowModal(true);
           }}
-          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 transition-colors whitespace-nowrap shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           {t('btn_request')}
@@ -142,7 +142,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       </div>
 
       {/* Filter Tabs */}
-      <div className="inline-flex items-center gap-1 p-1 bg-slate-100 rounded-lg">
+      <div className="inline-flex items-center gap-1 p-1 bg-slate-100 dark:bg-slate-800 rounded-lg">
         {(
           [
             { key: 'pending', label: t('web_pending_count', { count: counts.pending }) },
@@ -157,8 +157,8 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
             onClick={() => setFilter(tab.key)}
             className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap cursor-pointer ${
               filter === tab.key
-                ? 'bg-white text-slate-900 shadow-sm'
-                : 'text-slate-600 hover:text-slate-900'
+                ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-sm'
+                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100'
             }`}
           >
             {tab.label}
@@ -167,17 +167,17 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
       </div>
 
       {!isManager && (
-        <div className="bg-slate-100 border border-slate-200 rounded-xl px-4 py-3 text-xs text-slate-700">
+        <div className="bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800 rounded-xl px-4 py-3 text-xs text-slate-700 dark:text-slate-300">
           {t('web_timeoff_staff_notice')}
         </div>
       )}
 
       {/* Requests List */}
-      <div className="bg-white border border-slate-200 rounded-xl divide-y divide-slate-100 overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl divide-y divide-slate-100 dark:divide-slate-800 overflow-hidden">
         {visibleRequests.length === 0 ? (
           <div className="p-10 text-center space-y-2">
             <CalendarOff className="w-6 h-6 text-slate-300 mx-auto" />
-            <p className="text-sm text-slate-500">
+            <p className="text-sm text-slate-500 dark:text-slate-400">
               {t('web_no_timeoff_found', {
                 filter:
                   filter === 'all'
@@ -205,23 +205,23 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
               >
                 <div className="space-y-1.5 min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
-                    <span className="text-sm font-semibold text-slate-900">
+                    <span className="text-sm font-semibold text-slate-900 dark:text-slate-100">
                       {item.staffName}
                     </span>
                     <span aria-hidden="true" className="text-slate-300">·</span>
-                    <span className="text-slate-500">{item.department}</span>
+                    <span className="text-slate-500 dark:text-slate-400">{item.department}</span>
                     <span aria-hidden="true" className="text-slate-300">·</span>
-                    <span className="font-mono tabular-nums font-medium text-slate-800">
+                    <span className="font-mono tabular-nums font-medium text-slate-800 dark:text-slate-200">
                       {dateLabel} ({days} {days === 1 ? t('web_days_singular') : t('web_days_plural')})
                     </span>
                     <span aria-hidden="true" className="text-slate-300">·</span>
                     <span
                       className={`font-medium ${
                         item.status === 'approved'
-                          ? 'text-emerald-700'
+                          ? 'text-emerald-700 dark:text-emerald-400'
                           : item.status === 'denied'
-                          ? 'text-red-700'
-                          : 'text-amber-700'
+                          ? 'text-red-700 dark:text-red-400'
+                          : 'text-amber-700 dark:text-amber-400'
                       }`}
                     >
                       {item.status === 'approved'
@@ -232,12 +232,12 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                     </span>
                   </div>
 
-                  <p className="text-xs text-slate-700 leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                     {t('web_reason_prefix')} {item.reason}
                   </p>
 
                   {item.status !== 'pending' && (
-                    <div className="text-xs text-slate-500">
+                    <div className="text-xs text-slate-500 dark:text-slate-400">
                       {t('reviewed_by_format', [item.reviewedByName || t('role_manager')])}
                       {item.reviewNote ? ` · "${item.reviewNote}"` : ''}
                     </div>
@@ -257,13 +257,13 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       }
                       placeholder={t('optional_review_note')}
                       maxLength={300}
-                      className="px-3 py-1.5 text-xs border border-slate-200 rounded-lg w-full sm:w-44 focus:outline-none focus:ring-2 focus:ring-blue-600"
+                      className="px-3 py-1.5 text-xs border border-slate-200 dark:border-slate-800 rounded-lg w-full sm:w-44 focus:outline-none focus:ring-2 focus:ring-blue-600"
                     />
                     <button
                       type="button"
                       disabled={busyId === item.id}
                       onClick={() => handleReview(item, 'denied')}
-                      className="inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium text-red-700 bg-white border border-red-200 rounded-lg hover:bg-red-50 disabled:opacity-50 cursor-pointer"
+                      className="inline-flex items-center justify-center gap-1 px-3 py-1.5 text-xs font-medium text-red-700 dark:text-red-400 bg-white dark:bg-slate-900 border border-red-200 dark:border-red-900 rounded-lg hover:bg-red-50 dark:hover:bg-red-950/50 disabled:opacity-50 cursor-pointer"
                     >
                       <X className="w-3.5 h-3.5" />
                       {t('btn_deny')}
@@ -285,7 +285,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       type="button"
                       disabled={busyId === item.id}
                       onClick={() => handleCancelPending(item)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 shrink-0 cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium text-slate-600 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 disabled:opacity-50 shrink-0 cursor-pointer"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                       {t('btn_withdraw_request')}
@@ -300,21 +300,21 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
 
       {/* Modal: Request Time Off */}
       {showModal && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-6 space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 space-y-5">
             <div className="flex items-center justify-between">
               <div>
-                <h2 className="text-base font-semibold text-slate-900">
+                <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                   {t('dialog_request_time_off')}
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
+                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                   {t('web_timeoff_modal_desc')}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setShowModal(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
@@ -324,7 +324,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
             <form onSubmit={handleCreateRequest} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('start_date_iso')}
                   </label>
                   <input
@@ -336,11 +336,11 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                       setStartDate(next);
                       if (endDate < next) setEndDate(next);
                     }}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('end_date_iso')}
                   </label>
                   <input
@@ -349,12 +349,12 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                     min={startDate}
                     value={endDate}
                     onChange={(e) => setEndDate(e.target.value)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                   />
                 </div>
               </div>
 
-              <div className="text-xs text-slate-500 font-mono tabular-nums">
+              <div className="text-xs text-slate-500 dark:text-slate-400 font-mono tabular-nums">
                 {(() => {
                   const daysCount = countInclusiveDays(startDate, endDate);
                   return t('web_duration_days_off', {
@@ -365,7 +365,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
               </div>
 
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('web_reason_notes')}
                 </label>
                 <textarea
@@ -375,7 +375,7 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                   value={reason}
                   onChange={(e) => setReason(e.target.value)}
                   placeholder={t('web_timeoff_reason_placeholder')}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-600"
                 />
               </div>
 
@@ -383,14 +383,14 @@ export const TimeOffRequestsView: React.FC<TimeOffRequestsViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowModal(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={submitting || !reason.trim()}
-                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {submitting ? t('web_submitting') : t('web_submit_time_off_btn')}
                 </button>

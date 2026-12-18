@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { useLanguage } from '../i18n/LanguageContext';
+import { useSeasonalActive } from '../utils/seasonal';
+import { HollySprigIcon, SantaHatIcon, SnowfallOverlay } from './ChristmasDecor';
 
 interface WelcomeSplashProps {
   appReady: boolean;
@@ -22,6 +24,7 @@ export const WelcomeSplash: React.FC<WelcomeSplashProps> = ({
   onExitStart,
 }) => {
   const { t } = useLanguage();
+  const seasonalActive = useSeasonalActive();
   const [progress, setProgress] = useState(0);
   const [sequenceComplete, setSequenceComplete] = useState(false);
   const [exiting, setExiting] = useState(false);
@@ -109,11 +112,22 @@ export const WelcomeSplash: React.FC<WelcomeSplashProps> = ({
         }}
       />
 
-      {/* Soft cobalt ambient focal light */}
+      {/* Subtle snowfall during active seasonal window */}
+      {seasonalActive && <SnowfallOverlay surface="dark" density="normal" />}
+
+      {/* Soft ambient focal light */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute h-[420px] w-[420px] rounded-full bg-blue-600/12 blur-3xl"
+        className={`pointer-events-none absolute h-[420px] w-[420px] rounded-full blur-3xl ${
+          seasonalActive ? 'bg-red-600/10' : 'bg-blue-600/12'
+        }`}
       />
+      {seasonalActive && (
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-12 right-[18%] h-[300px] w-[300px] rounded-full bg-emerald-600/10 blur-3xl"
+        />
+      )}
 
       <div className="relative z-10 flex w-full max-w-md flex-col items-center px-6 text-center">
         {/* Precision Cadence Emblem: circular track + 5 non-overlapping shift bars */}
@@ -166,24 +180,32 @@ export const WelcomeSplash: React.FC<WelcomeSplashProps> = ({
 
         {/* Welcoming Greeting */}
         <p
-          className="mb-2 text-sm font-medium tracking-wide text-blue-300 opacity-0"
+          className={`mb-2 inline-flex items-center gap-2 text-sm font-medium tracking-wide opacity-0 ${
+            seasonalActive ? 'text-amber-200' : 'text-blue-300'
+          }`}
           style={{
             animation: 'cadence-fade-up 600ms cubic-bezier(0.16, 1, 0.3, 1) 420ms forwards',
           }}
         >
-          {t('web_welcome_greeting')}
+          {seasonalActive && <HollySprigIcon className="w-5 h-4 shrink-0" />}
+          <span>{seasonalActive ? t('web_seasonal_greeting') : t('web_welcome_greeting')}</span>
         </p>
 
         {/* Masked Brand Wordmark Reveal */}
-        <div className="overflow-hidden py-1">
-          <h1
-            className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white opacity-0"
-            style={{
-              animation: 'cadence-mask-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) 520ms forwards',
-            }}
-          >
-            {t('app_name')}
-          </h1>
+        <div className="relative py-1">
+          {seasonalActive && (
+            <SantaHatIcon className="pointer-events-none absolute -top-3.5 -left-3 w-8 h-6 -rotate-12 z-10 opacity-0 [animation:cadence-fade-up_600ms_cubic-bezier(0.16,1,0.3,1)_720ms_forwards]" />
+          )}
+          <div className="overflow-hidden">
+            <h1
+              className="font-display text-4xl sm:text-5xl font-bold tracking-tight text-white opacity-0"
+              style={{
+                animation: 'cadence-mask-rise 780ms cubic-bezier(0.16, 1, 0.3, 1) 520ms forwards',
+              }}
+            >
+              {t('app_name')}
+            </h1>
+          </div>
         </div>
 
         {/* Hairline Divider */}

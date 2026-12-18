@@ -88,10 +88,10 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold text-slate-900 tracking-tight">
+          <h1 className="text-2xl font-semibold text-slate-900 dark:text-slate-100 tracking-tight">
             {t('team_title')}
           </h1>
-          <p className="text-sm text-slate-500 mt-1">
+          <p className="text-sm text-slate-500 dark:text-slate-400 mt-1">
             {t('team_subtitle')}
           </p>
         </div>
@@ -102,7 +102,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
               type="button"
               disabled={busy}
               onClick={handleSeed}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 disabled:opacity-50 cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 disabled:opacity-50 cursor-pointer"
             >
               <Database className="w-3.5 h-3.5" />
               {t('btn_load_sample_data')}
@@ -110,7 +110,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
             <button
               type="button"
               onClick={() => setShowAddMember(true)}
-              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 cursor-pointer"
+              className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 cursor-pointer"
             >
               <Plus className="w-3.5 h-3.5" />
               {t('btn_add_roster_staff')}
@@ -120,11 +120,11 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
       </div>
 
       {/* Fairness Table */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-200 bg-slate-50/60 text-xs font-medium text-slate-500">
+              <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/50 text-xs font-medium text-slate-500 dark:text-slate-400">
                 <th className="py-3 px-4">{t('web_col_priority')}</th>
                 <th className="py-3 px-4">{t('web_col_team_member')}</th>
                 <th className="py-3 px-4">{t('web_col_role')}</th>
@@ -135,38 +135,38 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                 {isManager && <th className="py-3 px-4 text-right">{t('web_col_access')}</th>}
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-slate-100 dark:divide-slate-800 text-sm">
               {metrics.map((m, idx) => {
                 const rawEntry = staffDirectory.find((s) => s.uid === m.uid);
                 const pct = Math.min(100, Math.round(m.utilizationRatio * 100));
                 return (
-                  <tr key={m.uid} className="hover:bg-slate-50/70 transition-colors">
-                    <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-500">
+                  <tr key={m.uid} className="hover:bg-slate-50/70 dark:hover:bg-slate-800/60 transition-colors">
+                    <td className="py-3 px-4 font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400">
                       #{idx + 1}
                     </td>
                     <td className="py-3 px-4">
-                      <div className="font-medium text-slate-900">{m.displayName}</div>
-                      <div className="text-xs text-slate-500">{m.department}</div>
+                      <div className="font-medium text-slate-900 dark:text-slate-100">{m.displayName}</div>
+                      <div className="text-xs text-slate-500 dark:text-slate-400">{m.department}</div>
                     </td>
                     <td className="py-3 px-4 text-xs font-medium">
                       {rawEntry?.role === 'manager' ? (
-                        <span className="text-blue-700">{t('role_manager')}</span>
+                        <span className="text-blue-700 dark:text-blue-400">{t('role_manager')}</span>
                       ) : (
-                        <span className="text-slate-600">{t('role_staff')}</span>
+                        <span className="text-slate-600 dark:text-slate-400">{t('role_staff')}</span>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-800">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-800 dark:text-slate-200">
                       {m.workedHours.toFixed(1)}h
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-800">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-800 dark:text-slate-200">
                       {m.scheduledHours.toFixed(1)}h
                     </td>
-                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-xs text-slate-500 dark:text-slate-400">
                       {m.weeklyHoursTarget}h
                     </td>
                     <td className="py-3 px-4">
                       <div className="flex items-center gap-2">
-                        <div className="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                        <div className="flex-1 h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
                           <div
                             className={`h-full rounded-full ${
                               pct >= 95
@@ -178,7 +178,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <span className="font-mono tabular-nums text-xs text-slate-700 w-10 text-right">
+                        <span className="font-mono tabular-nums text-xs text-slate-700 dark:text-slate-300 w-10 text-right">
                           {Math.round(m.utilizationRatio * 100)}%
                         </span>
                       </div>
@@ -190,7 +190,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                             type="button"
                             disabled={busy}
                             onClick={() => handleToggleRole(rawEntry)}
-                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-md hover:bg-slate-50 cursor-pointer"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-md hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                           >
                             {rawEntry.role === 'manager' ? (
                               <>
@@ -205,7 +205,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                             )}
                           </button>
                         ) : (
-                          <span className="text-xs text-slate-400">
+                          <span className="text-xs text-slate-400 dark:text-slate-500">
                             {rawEntry?.uid === profile.uid
                               ? t('web_current_user')
                               : t('web_roster_entry')}
@@ -223,16 +223,16 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
 
       {/* Modal: Add Roster Staff */}
       {showAddMember && (
-        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
-          <div className="bg-white border border-slate-200 rounded-xl max-w-md w-full p-6 space-y-5">
+        <div className="fixed inset-0 z-50 bg-slate-900/40 dark:bg-slate-950/75 flex items-center justify-center p-4">
+          <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl max-w-md w-full p-6 space-y-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-900">
+              <h2 className="text-base font-semibold text-slate-900 dark:text-slate-100">
                 {t('dialog_add_roster_member')}
               </h2>
               <button
                 type="button"
                 onClick={() => setShowAddMember(false)}
-                className="p-1 text-slate-400 hover:text-slate-700 cursor-pointer"
+                className="p-1 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 cursor-pointer"
                 aria-label={t('web_close_modal')}
               >
                 <X className="w-4 h-4" />
@@ -240,7 +240,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
             </div>
             <form onSubmit={handleAddMember} className="space-y-4">
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('display_name_label')}
                 </label>
                 <input
@@ -250,11 +250,11 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                   value={memberName}
                   onChange={(e) => setMemberName(e.target.value)}
                   placeholder="Samira Patel"
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                 />
               </div>
               <div className="space-y-1">
-                <label className="block text-xs font-medium text-slate-700">
+                <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                   {t('department_label')}
                 </label>
                 <input
@@ -263,12 +263,12 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                   maxLength={60}
                   value={memberDept}
                   onChange={(e) => setMemberDept(e.target.value)}
-                  className="w-full px-3 py-2 text-sm border border-slate-200 rounded-lg"
+                  className="w-full px-3 py-2 text-sm border border-slate-200 dark:border-slate-800 rounded-lg"
                 />
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('web_prior_hours_worked')}
                   </label>
                   <input
@@ -278,11 +278,11 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                     step="0.5"
                     value={memberWorked}
                     onChange={(e) => setMemberWorked(Number(e.target.value) || 0)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="block text-xs font-medium text-slate-700">
+                  <label className="block text-xs font-medium text-slate-700 dark:text-slate-300">
                     {t('web_weekly_target_h')}
                   </label>
                   <input
@@ -291,7 +291,7 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                     max={80}
                     value={memberTarget}
                     onChange={(e) => setMemberTarget(Number(e.target.value) || 40)}
-                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 rounded-lg"
+                    className="w-full px-3 py-2 text-sm font-mono border border-slate-200 dark:border-slate-800 rounded-lg"
                   />
                 </div>
               </div>
@@ -299,14 +299,14 @@ export const TeamHoursView: React.FC<TeamHoursViewProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowAddMember(false)}
-                  className="px-4 py-2 text-xs font-medium text-slate-700 bg-white border border-slate-200 rounded-lg hover:bg-slate-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800/70 cursor-pointer"
                 >
                   {t('cancel')}
                 </button>
                 <button
                   type="submit"
                   disabled={busy}
-                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 rounded-lg hover:bg-blue-800 disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium text-white bg-blue-700 dark:bg-blue-600 rounded-lg hover:bg-blue-800 dark:hover:bg-blue-700 disabled:opacity-50 cursor-pointer"
                 >
                   {t('btn_add_member')}
                 </button>

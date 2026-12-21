@@ -22,7 +22,7 @@ export const WEB_TRANSLATIONS_SE_ASIA: Record<'vi' | 'th' | 'id', Record<WebStri
     web_error_reload: 'Tải Lại Không Gian Làm Việc',
 
     web_platforms_banner:
-      'Cadence cũng có sẵn trên Di động và Windows PC — xem dự án trên GitHub hoặc tải phiên bản máy tính & di động.',
+      'Truy cập trang chủ Cadence hoặc xem các phiên bản khác.',
     web_platform_mobile: 'Ứng Dụng Di Động',
     web_platform_windows: 'Phiên Bản Windows',
     web_platform_github: 'Dự Án GitHub',
@@ -375,7 +375,7 @@ export const WEB_TRANSLATIONS_SE_ASIA: Record<'vi' | 'th' | 'id', Record<WebStri
     web_error_reload: 'โหลดพื้นที่ทำงานใหม่',
 
     web_platforms_banner:
-      'Cadence พร้อมใช้งานบนมือถือและ Windows PC แล้ว — ดูโปรเจกต์บน GitHub หรือดาวน์โหลดเวอร์ชันเดสก์ท็อปและมือถือ',
+      'เยี่ยมชมหน้าแรกของ Cadence หรือดูเวอร์ชันอื่นๆ ที่มีให้บริการ',
     web_platform_mobile: 'แอปมือถือ',
     web_platform_windows: 'เวอร์ชัน Windows',
     web_platform_github: 'โปรเจกต์ GitHub',
@@ -727,7 +727,7 @@ export const WEB_TRANSLATIONS_SE_ASIA: Record<'vi' | 'th' | 'id', Record<WebStri
     web_error_reload: 'Muat Ulang Ruang Kerja',
 
     web_platforms_banner:
-      'Cadence juga tersedia di Mobile dan Windows PC — lihat proyek di GitHub atau unduh edisi desktop & seluler.',
+      'Kunjungi beranda Cadence atau lihat versi lain yang tersedia.',
     web_platform_mobile: 'Aplikasi Seluler',
     web_platform_windows: 'Versi Windows',
     web_platform_github: 'Proyek GitHub',

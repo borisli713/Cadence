@@ -26,7 +26,7 @@ export const WEB_TRANSLATIONS_EUROPE_SOUTH: Record<
     web_error_reload: 'Recarregar Espaço de Trabalho',
 
     web_platforms_banner:
-      'O Cadence também está disponível para Celular e Windows PC — veja o projeto no GitHub ou baixe as versões para desktop e celular.',
+      'Visite a página inicial do Cadence ou explore outras versões disponíveis.',
     web_platform_mobile: 'App Móvel',
     web_platform_windows: 'Versão Windows',
     web_platform_github: 'Projeto GitHub',
@@ -392,7 +392,7 @@ export const WEB_TRANSLATIONS_EUROPE_SOUTH: Record<
     web_error_reload: 'Ricarica Area di Lavoro',
 
     web_platforms_banner:
-      'Cadence è disponibile anche su Mobile e Windows PC — guarda il progetto su GitHub o scarica le versioni desktop e mobile.',
+      'Visita la home page di Cadence o esplora le altre versioni disponibili.',
     web_platform_mobile: 'App Mobile',
     web_platform_windows: 'Versione Windows',
     web_platform_github: 'Progetto GitHub',

@@ -49,6 +49,8 @@ export const EN_WEB_EXTRA = {
   web_theme_light: 'Light',
   web_theme_dark: 'Dark',
   web_theme_help: 'Auto follows your device light or dark appearance.',
+  web_home_page: 'Home Page',
+  web_other_versions: 'Other versions',
 } as const;
 
 export type WebExtraKey = keyof typeof EN_WEB_EXTRA;
@@ -101,6 +103,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: '淺色',
     web_theme_dark: '深色',
     web_theme_help: '自動會跟隨裝置的淺色或深色外觀設定。',
+    web_home_page: '首頁',
+    web_other_versions: '其他版本',
   },
 
   'zh-Hans': {
@@ -148,6 +152,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: '浅色',
     web_theme_dark: '深色',
     web_theme_help: '自动会跟随设备的浅色或深色外观设置。',
+    web_home_page: '主页',
+    web_other_versions: '其他版本',
   },
 
   ja: {
@@ -196,6 +202,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'ライト',
     web_theme_dark: 'ダーク',
     web_theme_help: '自動はお使いのデバイスの外観設定に連動します。',
+    web_home_page: 'ホームページ',
+    web_other_versions: '他のバージョン',
   },
 
   ko: {
@@ -245,6 +253,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: '라이트',
     web_theme_dark: '다크',
     web_theme_help: '자동은 기기의 라이트/다크 모드 설정을 따릅니다.',
+    web_home_page: '홈페이지',
+    web_other_versions: '다른 버전',
   },
 
   es: {
@@ -296,6 +306,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Claro',
     web_theme_dark: 'Oscuro',
     web_theme_help: 'Auto sigue la apariencia clara u oscura de tu dispositivo.',
+    web_home_page: 'Página de inicio',
+    web_other_versions: 'Otras versiones',
   },
 
   de: {
@@ -347,6 +359,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Hell',
     web_theme_dark: 'Dunkel',
     web_theme_help: 'Auto übernimmt das helle oder dunkle Systemdesign Ihres Geräts.',
+    web_home_page: 'Startseite',
+    web_other_versions: 'Andere Versionen',
   },
 
   fr: {
@@ -398,6 +412,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Clair',
     web_theme_dark: 'Sombre',
     web_theme_help: 'Auto suit l’apparence claire ou sombre de votre appareil.',
+    web_home_page: 'Page d’accueil',
+    web_other_versions: 'Autres versions',
   },
 
   pt: {
@@ -449,6 +465,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Claro',
     web_theme_dark: 'Escuro',
     web_theme_help: 'Auto segue a aparência clara ou escura do seu dispositivo.',
+    web_home_page: 'Página inicial',
+    web_other_versions: 'Outras versões',
   },
 
   it: {
@@ -500,6 +518,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Chiaro',
     web_theme_dark: 'Scuro',
     web_theme_help: 'Auto segue l’aspetto chiaro o scuro del dispositivo.',
+    web_home_page: 'Home Page',
+    web_other_versions: 'Altre versioni',
   },
 
   vi: {
@@ -548,6 +568,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Sáng',
     web_theme_dark: 'Tối',
     web_theme_help: 'Tự động theo cài đặt sáng hoặc tối của thiết bị.',
+    web_home_page: 'Trang chủ',
+    web_other_versions: 'Phiên bản khác',
   },
 
   th: {
@@ -596,6 +618,8 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'สว่าง',
     web_theme_dark: 'มืด',
     web_theme_help: 'อัตโนมัติจะปรับตามโหมดสว่างหรือมืดของอุปกรณ์',
+    web_home_page: 'หน้าแรก',
+    web_other_versions: 'เวอร์ชันอื่น',
   },
 
   id: {
@@ -647,5 +671,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_light: 'Terang',
     web_theme_dark: 'Gelap',
     web_theme_help: 'Otomatis mengikuti tampilan terang atau gelap perangkat Anda.',
+    web_home_page: 'Beranda',
+    web_other_versions: 'Versi lainnya',
   },
 };

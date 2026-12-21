@@ -25,7 +25,7 @@ export const WEB_TRANSLATIONS_ZH_JA_KO: Record<
     web_error_reload: '重新載入工作區',
 
     web_platforms_banner:
-      'Cadence 亦提供行動版與 Windows PC 版 — 前往 GitHub 查看專案或下載桌面與行動版本。',
+      '造訪 Cadence 首頁或瀏覽其他可用版本。',
     web_platform_mobile: '行動版 App',
     web_platform_windows: 'Windows 版本',
     web_platform_github: 'GitHub 專案',
@@ -376,7 +376,7 @@ export const WEB_TRANSLATIONS_ZH_JA_KO: Record<
     web_error_reload: '重新加载工作区',
 
     web_platforms_banner:
-      'Cadence 还提供手机端与 Windows PC 版本 — 前往 GitHub 查看项目或下载桌面与移动版本。',
+      '访问 Cadence 主页或浏览其他可用版本。',
     web_platform_mobile: '手机版 App',
     web_platform_windows: 'Windows 版本',
     web_platform_github: 'GitHub 项目',
@@ -727,7 +727,7 @@ export const WEB_TRANSLATIONS_ZH_JA_KO: Record<
     web_error_reload: 'ワークスペースを再読み込み',
 
     web_platforms_banner:
-      'Cadence はモバイル版・Windows PC版でも利用できます — GitHubでプロジェクトを見るか、各エディションをダウンロードできます。',
+      'Cadence のホームページを開くか、他のバージョンをご覧ください。',
     web_platform_mobile: 'モバイルアプリ',
     web_platform_windows: 'Windows版',
     web_platform_github: 'GitHub プロジェクト',
@@ -1078,7 +1078,7 @@ export const WEB_TRANSLATIONS_ZH_JA_KO: Record<
     web_error_reload: '워크스페이스 새로고침',
 
     web_platforms_banner:
-      'Cadence는 모바일과 Windows PC에서도 이용할 수 있습니다 — GitHub에서 프로젝트를 확인하거나 데스크톱·모바일 버전을 다운로드하세요.',
+      'Cadence 홈페이지로 이동하거나 다른 버전을 확인하세요.',
     web_platform_mobile: '모바일 앱',
     web_platform_windows: 'Windows 버전',
     web_platform_github: 'GitHub 프로젝트',

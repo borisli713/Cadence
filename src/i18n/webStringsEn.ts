@@ -22,7 +22,7 @@ export const EN_WEB_STRINGS = {
 
   // PlatformLinksBar
   web_platforms_banner:
-    'Cadence is also available on Mobile and Windows PC — view the project on GitHub or download the desktop & mobile editions.',
+    'Visit the Cadence home page or browse other available versions.',
   web_platform_mobile: 'Mobile App',
   web_platform_windows: 'Windows Version',
   web_platform_github: 'GitHub Project',

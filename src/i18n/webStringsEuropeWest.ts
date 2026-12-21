@@ -26,7 +26,7 @@ export const WEB_TRANSLATIONS_EUROPE_WEST: Record<
     web_error_reload: 'Recargar Espacio de Trabajo',
 
     web_platforms_banner:
-      'Cadence también está disponible en Móvil y Windows PC — consulta el proyecto en GitHub o descarga las ediciones de escritorio y móvil.',
+      'Visita la página de inicio de Cadence o consulta otras versiones disponibles.',
     web_platform_mobile: 'App Móvil',
     web_platform_windows: 'Versión Windows',
     web_platform_github: 'Proyecto GitHub',
@@ -393,7 +393,7 @@ export const WEB_TRANSLATIONS_EUROPE_WEST: Record<
     web_error_reload: 'Arbeitsbereich neu laden',
 
     web_platforms_banner:
-      'Cadence ist auch für Mobilgeräte und Windows-PC verfügbar — sieh dir das Projekt auf GitHub an oder lade Desktop- und Mobil-Editionen herunter.',
+      'Besuche die Cadence-Startseite oder sieh dir andere verfügbare Versionen an.',
     web_platform_mobile: 'Mobile App',
     web_platform_windows: 'Windows-Version',
     web_platform_github: 'GitHub-Projekt',
@@ -758,7 +758,7 @@ export const WEB_TRANSLATIONS_EUROPE_WEST: Record<
     web_error_reload: 'Recharger l’espace de travail',
 
     web_platforms_banner:
-      'Cadence est aussi disponible sur Mobile et Windows PC — consultez le projet sur GitHub ou téléchargez les versions bureau et mobile.',
+      'Visitez la page d’accueil de Cadence ou découvrez les autres versions disponibles.',
     web_platform_mobile: 'Application Mobile',
     web_platform_windows: 'Version Windows',
     web_platform_github: 'Projet GitHub',

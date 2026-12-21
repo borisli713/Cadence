@@ -50,6 +50,7 @@ export const EN_WEB_EXTRA = {
   web_theme_dark: 'Dark',
   web_theme_help: 'Auto follows your device light or dark appearance.',
   web_home_page: 'Home Page',
+  web_web_app: 'Web App',
   web_other_versions: 'Other versions',
 } as const;
 
@@ -104,6 +105,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: '深色',
     web_theme_help: '自動會跟隨裝置的淺色或深色外觀設定。',
     web_home_page: '首頁',
+    web_web_app: '網頁版',
     web_other_versions: '其他版本',
   },
 
@@ -153,6 +155,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: '深色',
     web_theme_help: '自动会跟随设备的浅色或深色外观设置。',
     web_home_page: '主页',
+    web_web_app: '网页版',
     web_other_versions: '其他版本',
   },
 
@@ -203,6 +206,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'ダーク',
     web_theme_help: '自動はお使いのデバイスの外観設定に連動します。',
     web_home_page: 'ホームページ',
+    web_web_app: 'ウェブアプリ',
     web_other_versions: '他のバージョン',
   },
 
@@ -254,6 +258,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: '다크',
     web_theme_help: '자동은 기기의 라이트/다크 모드 설정을 따릅니다.',
     web_home_page: '홈페이지',
+    web_web_app: '웹 앱',
     web_other_versions: '다른 버전',
   },
 
@@ -307,6 +312,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Oscuro',
     web_theme_help: 'Auto sigue la apariencia clara u oscura de tu dispositivo.',
     web_home_page: 'Página de inicio',
+    web_web_app: 'Aplicación web',
     web_other_versions: 'Otras versiones',
   },
 
@@ -360,6 +366,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Dunkel',
     web_theme_help: 'Auto übernimmt das helle oder dunkle Systemdesign Ihres Geräts.',
     web_home_page: 'Startseite',
+    web_web_app: 'Web-App',
     web_other_versions: 'Andere Versionen',
   },
 
@@ -413,6 +420,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Sombre',
     web_theme_help: 'Auto suit l’apparence claire ou sombre de votre appareil.',
     web_home_page: 'Page d’accueil',
+    web_web_app: 'Application web',
     web_other_versions: 'Autres versions',
   },
 
@@ -466,6 +474,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Escuro',
     web_theme_help: 'Auto segue a aparência clara ou escura do seu dispositivo.',
     web_home_page: 'Página inicial',
+    web_web_app: 'App Web',
     web_other_versions: 'Outras versões',
   },
 
@@ -519,6 +528,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Scuro',
     web_theme_help: 'Auto segue l’aspetto chiaro o scuro del dispositivo.',
     web_home_page: 'Home Page',
+    web_web_app: 'Web App',
     web_other_versions: 'Altre versioni',
   },
 
@@ -569,6 +579,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Tối',
     web_theme_help: 'Tự động theo cài đặt sáng hoặc tối của thiết bị.',
     web_home_page: 'Trang chủ',
+    web_web_app: 'Ứng dụng web',
     web_other_versions: 'Phiên bản khác',
   },
 
@@ -619,6 +630,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'มืด',
     web_theme_help: 'อัตโนมัติจะปรับตามโหมดสว่างหรือมืดของอุปกรณ์',
     web_home_page: 'หน้าแรก',
+    web_web_app: 'เว็บแอป',
     web_other_versions: 'เวอร์ชันอื่น',
   },
 
@@ -672,6 +684,7 @@ export const WEB_EXTRA_TRANSLATIONS: Record<LanguageCode, Record<WebExtraKey, st
     web_theme_dark: 'Gelap',
     web_theme_help: 'Otomatis mengikuti tampilan terang atau gelap perangkat Anda.',
     web_home_page: 'Beranda',
+    web_web_app: 'Aplikasi Web',
     web_other_versions: 'Versi lainnya',
   },
 };

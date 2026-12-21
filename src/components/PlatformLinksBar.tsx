@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExternalLink, Home, Layers, LifeBuoy } from 'lucide-react';
+import { ExternalLink, Globe, Home, Layers, LifeBuoy } from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 
 interface PlatformLinksBarProps {
@@ -23,7 +23,7 @@ export const PlatformLinksBar: React.FC<PlatformLinksBarProps> = ({
 
       <div className="flex flex-wrap items-center gap-2 shrink-0">
         <a
-          href="https://cadence-web.ngnltet.org/"
+          href="https://cadence.ngnltet.org/"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-white dark:text-slate-900 bg-slate-900 dark:bg-slate-100 rounded-lg hover:bg-slate-800 dark:hover:bg-slate-200 transition-colors whitespace-nowrap shrink-0"
@@ -31,6 +31,17 @@ export const PlatformLinksBar: React.FC<PlatformLinksBarProps> = ({
           <Home className="w-3.5 h-3.5 shrink-0" />
           <span>{t('web_home_page')}</span>
           <ExternalLink className="w-3 h-3 text-slate-300 dark:text-slate-600 shrink-0" />
+        </a>
+
+        <a
+          href="https://cadence-web.ngnltet.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 text-xs font-medium text-slate-900 dark:text-slate-100 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors whitespace-nowrap shrink-0"
+        >
+          <Globe className="w-3.5 h-3.5 text-slate-600 dark:text-slate-400 shrink-0" />
+          <span>{t('web_web_app')}</span>
+          <ExternalLink className="w-3 h-3 text-slate-400 dark:text-slate-500 shrink-0" />
         </a>
 
         <a

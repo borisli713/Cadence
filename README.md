@@ -7,7 +7,7 @@
 Cadence is a shift reporting and scheduling platform that keeps workloads
 fair and day-to-day coordination effortless — for staff and managers alike.
 
-🌐 **Try it on the web:** https://cadence.ngnltet.org/
+🌐 **Try it on the web:** https://cadence-web.ngnltet.org/
 
 ## Why Cadence?
 
@@ -41,7 +41,7 @@ Cadence is available across platforms, all sharing the same backend:
 
 | Platform | Get it |
 | --- | --- |
-| Web | https://cadence.ngnltet.org/ |
+| Web | https://cadence-web.ngnltet.org/ |
 | Windows desktop (Rust + Tauri) | https://github.com/borisli713/Cadence-PC |
 | Android (Kotlin + Jetpack Compose) | https://github.com/borisli713/Cadence-Mobile |
 
